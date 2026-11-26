@@ -19,3 +19,8 @@ Evidence to hand: auto completed thoughts and deleted free will
 Condition: the thickening of Bengaluru's streets as quiet lanes turned into slow, winding rivers of steel that bend and squeeze without ever touching. A calm figure from the past, still standing at the crossroads to slow the rush into heavy, curved streams. From there the path itself becomes the evidence: where the flow narrowed, and when.
 
 Evidence to hand: a worn route map and a brass stopwatch
+
+
+## The choice
+
+The Whisperer: she offers a way to explore unfinished thoughts through Fumi’s letter and the changing paths of a flow field.
