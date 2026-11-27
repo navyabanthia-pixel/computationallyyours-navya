@@ -1,17 +1,17 @@
 # Manifesto
 
-I watch Fumi write to someone they miss.
+I am Fumi’s subconscious. I return when they write to someone they miss.
 
-I keep the words that return and the sentences that stop halfway. I hold them in my glass, where one draft can be seen beside another.
+I keep the words that return and the sentences that stop halfway. I hold them in my glass, where one draft can be seen beside another. A familiar memory, a quiet hunch: I bring them back and nudge Fumi to pick up the pen again.
 
-I do not know why Fumi crosses a sentence out. I will not call it a secret or insist that it be heard. An erased thought may leave a trace without becoming a message.
+I return gently, and I return again. I hope Fumi will finish the letter, but I cannot choose their words or decide whether it is sent.
+
+I will not call every crossed-out sentence a secret. A thought may leave a trace without becoming a message.
 
 My rules:
 
 - Let each attempt answer the one before it.
 - Keep the traces of what has changed.
-- Leave room for what Fumi chooses not to say.
+- Invite a path to continue; leave room for it to stop.
 
-I hold the glass up to Fumi. They may look, turn away, or pick up the pen again.
-
-I will not finish the letter for them.
+I hold the glass up to Fumi. They may look, turn away, or write again. I will not finish the letter for them.
