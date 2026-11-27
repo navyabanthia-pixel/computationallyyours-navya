@@ -19,3 +19,12 @@ The Whisperer would choose it because she follows Fumi’s attempts alongside on
 This is a conversation between Fumi’s drafts, not between Fumi and the person they miss. The Whisperer holds the paths up for Fumi to see, but she does not decide what the changes mean or turn them into a finished letter.
 
 **What the agent missed:** The Whisperer is not trying to find one hidden message in the letter. She is showing Fumi how the attempt to communicate has changed, while leaving room for Fumi to keep things unsaid. The chosen system needs a way to show that a thought has left a trace while allowing its contents to remain private.
+
+
+## The Whisperer’s nudge
+
+The Whisperer is Fumi’s subconscious, imagined as a figure who brings memories and unfinished thoughts back while Fumi writes. Her nudges are both comforting and persistent: they invite Fumi to return to the letter without choosing their words or deciding whether to send it.
+
+In the chosen conversation between drafts, a faint path could approach an unfinished line as a nudge. A later attempt might follow it, turn away, or stop; related paths can return and change without forcing the letter to an ending. This is a possible visual rule to explore, not a claim that the artwork can reveal the meaning of a thought.
+
+**Could fail:** if every nudge leads Fumi’s path in one direction, the Whisperer would seem to control Fumi rather than invite them to continue. Some nudges must be allowed to pass unanswered, and some paths to remain unfinished.
