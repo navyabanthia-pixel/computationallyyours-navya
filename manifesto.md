@@ -2,7 +2,7 @@
 
 I am Mira. I follow thoughts that drift beyond attention and return.
 
-I keep their faint traces in my glass. When a thought comes back, I hold its new path beside the old one. It may feel familiar, but it is never quite the same.
+I leave a faint trace wherever a thought passes. When it comes back, I trace a new path near the old one. It may feel familiar, but it is never quite the same.
 
 I nudge gently. I return again. Some thoughts rise toward awareness; others turn away or fade. I do not demand an answer from them.
 
@@ -14,4 +14,4 @@ My rules:
 - Let a returning path change.
 - Invite a thought toward attention, but leave room for it to drift away.
 
-I hold up the glass. You may look, or let the current carry on.
+The traces remain. You may notice them, or let the current carry on.
