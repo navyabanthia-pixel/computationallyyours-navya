@@ -12,19 +12,16 @@ Five computational metaphors for the Whisperer, proposed from her condition, pra
 
 5. **Hesitation as a turning point.** A path approaches a place on the page, circles, and changes direction. Later paths approach the same place differently, while some stop before reaching it. **Could fail:** every turn might be read as fear or avoidance. Fumi may pause or revise for reasons the Whisperer cannot see.
 
-**Kept: 4, the drafts as a conversation.**
+**Kept: 3, thought as a current.**
 
-The Whisperer would choose it because she follows Fumi’s attempts alongside one another. Each draft responds to an earlier attempt: a phrase might stay, change direction, or stop before it is complete. In the flow field, each path can represent an attempt, with related paths following one another before diverging.
+The Whisperer would choose it because it gives form to the movement of Fumi’s thoughts as they try to write. A flow field can carry paths across the page; they may bend, return near earlier traces, change direction, or stop unfinished. The currents can show attempts changing over time without assigning a fixed meaning to them or completing the letter.
 
-This is a conversation between Fumi’s drafts, not between Fumi and the person they miss. The Whisperer holds the paths up for Fumi to see, but she does not decide what the changes mean or turn them into a finished letter.
-
-**What the agent missed:** The Whisperer is not trying to find one hidden message in the letter. She is showing Fumi how the attempt to communicate has changed, while leaving room for Fumi to keep things unsaid. The chosen system needs a way to show that a thought has left a trace while allowing its contents to remain private.
-
+**What the agent missed:** A flowing pattern alone may not make Fumi’s letter visible to a viewer. The paths need a considered connection to the letter and its attempts, while leaving the words Fumi chooses to keep private unrevealed. How that connection appears remains to be explored.
 
 ## The Whisperer’s nudge
 
 The Whisperer is Fumi’s subconscious, imagined as a figure who brings memories and unfinished thoughts back while Fumi writes. Her nudges are both comforting and persistent: they invite Fumi to return to the letter without choosing their words or deciding whether to send it.
 
-In the chosen conversation between drafts, a faint path could approach an unfinished line as a nudge. A later attempt might follow it, turn away, or stop; related paths can return and change without forcing the letter to an ending. This is a possible visual rule to explore, not a claim that the artwork can reveal the meaning of a thought.
+Within the current, a faint path could approach an unfinished line as a nudge. A later attempt might follow it, turn away, or stop; related paths can return and change without forcing the letter to an ending. This is a possible visual rule to explore, not a claim that the artwork can reveal the meaning of a thought.
 
 **Could fail:** if every nudge leads Fumi’s path in one direction, the Whisperer would seem to control Fumi rather than invite them to continue. Some nudges must be allowed to pass unanswered, and some paths to remain unfinished.
