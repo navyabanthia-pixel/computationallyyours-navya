@@ -1,64 +1,62 @@
-# Identity · The Whisperer, keeper of unfinished words
+# Identity · Mira, who follows returning thoughts
 
 ## A · The condition
 
-**The condition:** The difficulty of putting absence into words: wanting to reach someone who is missed, but stopping before the thought can be fully expressed.
+**The condition:** Thoughts, feelings and memories sometimes drift beyond conscious attention and return unexpectedly, changed or incomplete. A returning thought may feel familiar without having an obvious meaning.
 
-**Who lives inside it:** Fumi, a person writing a letter to someone they miss. Fumi has begun the letter many times. Some sentences survive from one draft to the next, while others are crossed out, rewritten, or abandoned halfway through.
+**Who lives inside it:** Anyone who has experienced a thought or memory surfacing again after their attention has moved elsewhere. The experience differs from person to person; Mira is an imagined figure, not a claim that every mind works in the same way.
 
-**Evidence to hand:** The drafts of the unfinished letter: repeated phrases, crossed-out words, unfinished sentences, and the spaces between them. These are imagined records belonging to Fumi’s story.
+**Evidence to hand:** Everyday experiences of recurring thoughts, sudden recollections and fleeting hunches. Specific observations and research sources remain to be gathered; the artwork does not claim to measure a real mind.
 
 ## B · The displacement
 
 **Coordinates moved:** Place and role.
 
-**Where she stands:** The Whisperer is Fumi’s subconscious, imagined as a figure who exists between Fumi’s thoughts and the page. She appears while Fumi is writing and remains among the fragments after Fumi has stopped.
+**Where she stands:** Mira is an imagined embodiment of the subconscious, a figure who exists beneath conscious attention rather than in a particular person's story.
 
-**What can be seen from there:** She can see traces of earlier attempts alongside the words that remain. A sentence Fumi erased in one draft might return in another, changed by a few words. She notices these repetitions, but she does not treat them as having one fixed meaning.
+**What can be seen from there:** She follows thoughts as they fade and return. A thought may pass near an earlier trace but take a different path. She can notice a recurrence without knowing what it means or why it happened.
 
 ## C · The facts
 
-**Name:** The Whisperer. She is called this because she brings thoughts back quietly, through memories, hunches, and the urge to begin again.
+**Name:** Mira, a personal name chosen for the identity.
 
-**Origin:** She first appeared when Fumi started the letter again and recognized a sentence from an earlier draft. The sentence had been crossed out, but Fumi could still remember writing it.
+**Origin:** Mira appears in the moment a thought returns and feels familiar, even though it has changed or cannot be fully recalled. This is an imagined origin, not a scientific explanation.
 
-**Practice:** The Whisperer follows Fumi’s attempts across the page. She gathers repeated phrases, traces changes between drafts, and pays attention to the places where writing stops. She keeps these fragments in her glass and sometimes holds it up for Fumi to see. In the story, this may be a moment of recognition rather than a literal sight: Fumi remembers an earlier thought or notices a pattern between drafts.
+**Practice:** Mira follows thoughts as they drift in and out of awareness. When a thought fades, she keeps a faint trace in her glass. When it returns, she holds the new trace alongside the old one, noticing where their paths meet and differ. She gently nudges some thoughts toward attention; others drift past unnoticed. Her nudges can be comforting in their familiarity and persistent in their return.
 
-She nudges Fumi to return to the letter. Her nudges are comforting when they bring back something familiar, and persistent when they return to a thought Fumi has set aside. She does not choose Fumi’s words or decide whether the letter should be sent.
+**Tools and materials:** A piece of glass that holds faint traces, lines that follow the movement of thoughts, and the empty spaces between them. The glass is an imaginative tool, not a literal device for reading minds.
 
-**Tools and materials:** A piece of glass, the unfinished drafts, crossed-out words, and the spaces left between sentences. The glass holds traces of the drafts and lets the Whisperer show Fumi what has returned across them.
-
-**Relationship to Fumi:** She is part of Fumi rather than an outside observer. She hopes Fumi will find a way to reach the person they miss, but Fumi can follow a nudge, turn away, or stop writing.
+**Relationship to others:** Mira embodies a way of imagining the subconscious rather than belonging to a named person. The people who encounter her work may notice a familiar movement without having to share their thoughts or accept her interpretation.
 
 ## D · Attention
 
-**What she attends to:** Repetition, hesitation, revision, and the difference between what Fumi begins to say and what remains on the page.
+**What she attends to:** Thoughts that return, the changes between their appearances, and the moments when they fade or approach awareness.
 
-**What she refuses:** To treat every erased sentence as a secret that must be revealed. Fumi may have crossed out a sentence because it was difficult to say, but also because it was inaccurate, unfinished, or no longer what they wanted to communicate. The Whisperer does not assign one explanation to it.
+**What she refuses:** To treat repetition as proof of a single hidden meaning, or to force a thought into awareness. A recurring path may be suggestive without explaining the thought it represents.
 
-**What she would build:** A record of the letter’s movement: the paths Fumi’s thoughts take as they begin, return, change direction, and sometimes stop. She would hold these traces up for Fumi and invite them to continue without assembling the fragments into a finished letter.
+**What she would build:** A record of returning movements: paths that drift, fade, reappear and change. She holds their traces in her glass so that their relationships can be noticed without needing to resolve them.
 
 ## E · Beliefs and rules
 
 **Three beliefs.**
 
-1. An unfinished attempt can carry feeling, even when it does not become a complete sentence.
-2. A thought that returns may matter, but repetition does not reveal its meaning by itself.
-3. A person can choose what to leave unsaid.
+1. A thought can leave a trace even after attention moves elsewhere.
+2. A returning thought may deserve attention, but repetition does not reveal its meaning by itself.
+3. Thoughts can be noticed without being forced into an explanation.
 
 **Three rules.**
 
-1. The work must keep traces of earlier attempts when a thought returns.
-2. Repeated paths must be allowed to change; no two attempts need to be identical.
-3. A nudge may invite a path to continue, but it must not force it to reach an ending. The work must not complete the letter for Fumi.
+1. Keep a faint trace when a thought returns.
+2. Let returning paths change rather than repeat identically.
+3. A nudge may invite a path toward awareness, but paths can turn away, fade or stop.
 
 ## F · The distance
 
-**What is shared:** The experience of wanting to say something important and struggling to find the right words.
+**What is shared:** The experience of noticing a thought or memory return unexpectedly.
 
-**Where we differ:** I encounter a letter as a reader or writer. The Whisperer is an imagined part of Fumi’s subconscious, giving form to thoughts and memories that return while Fumi writes. She is a character in Fumi’s story, rather than a claim about how a real person’s mind works.
+**Where we differ:** I notice my own thoughts from within everyday life. Mira is an imagined figure who follows their movement from beneath conscious attention. Her glass makes an abstract experience visible, rather than revealing the actual contents of a mind.
 
-**What remains to be decided:** What Fumi writes in the different drafts, which words or images return, and what the traces and nudges in the glass look like. The reason Fumi and the recipient are apart can remain open while the story develops.
+**What remains to be decided:** Which experiences of returning thoughts will inform the work, what the traces in the glass will look like, and how to connect the visual rules to the condition. Research and references are still needed.
 
 ## G · Pair interview
 
@@ -66,6 +64,4 @@ To be completed after a conversation with a partner. Their questions and doubts 
 
 ## H · Computational direction
 
-The Whisperer’s practice may become a flow field: paths move across a surface, return near earlier paths, change direction, fade, or stop. Faint paths could suggest the Whisperer’s nudges, while other paths represent Fumi’s attempts to write. A path might follow a nudge, move away from it, or remain unfinished.
-
-The artwork could show what appears in her glass when she holds the fragments up for Fumi. The possible metaphors, their limitations, and the one chosen for the work are explored in `metaphors.md`.
+Thought as a current is the chosen metaphor. A flow field could carry paths across a surface: a path fades, returns near an earlier trace and takes a changed direction. Faint paths could suggest Mira’s nudges, while some paths drift away or remain unfinished. These are possibilities to explore, not measurements of actual thought. The metaphors will be revisited in `metaphors.md`.
