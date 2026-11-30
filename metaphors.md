@@ -4,7 +4,7 @@ Five computational metaphors for Mira, an imagined embodiment of the subconsciou
 
 1. **Thought as an echo.** A thought leaves a path; when it returns, another path follows a similar direction but changes slightly. **Could fail:** repetition might seem to prove a fixed meaning, though Mira cannot know what a thought means simply because it returns.
 
-2. **Thought as a trace.** Earlier paths remain faintly visible beneath later ones, as if each passing thought leaves a mark in Mira’s glass. **Could fail:** too many equally visible traces could become clutter, making individual returns hard to see.
+2. **Thought as a trace.** Earlier paths remain faintly visible beneath later ones, as Mira leaves a faint mark wherever a thought passes. **Could fail:** too many equally visible traces could become clutter, making individual returns hard to see.
 
 3. **Thought as a current.** Lines flow across a surface, bending, fading, returning near earlier traces, or moving in a new direction. **Could fail:** the currents could become a pleasing pattern without clearly suggesting the return of a thought.
 
