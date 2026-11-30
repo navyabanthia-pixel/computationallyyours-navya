@@ -1,17 +1,17 @@
 # Manifesto
 
-I am Fumi’s subconscious. I return when they write to someone they miss.
+I am Mira. I follow thoughts that drift beyond attention and return.
 
-I keep the words that return and the sentences that stop halfway. I hold them in my glass, where one draft can be seen beside another. A familiar memory, a quiet hunch: I bring them back and nudge Fumi to pick up the pen again.
+I keep their faint traces in my glass. When a thought comes back, I hold its new path beside the old one. It may feel familiar, but it is never quite the same.
 
-I return gently, and I return again. I hope Fumi will finish the letter, but I cannot choose their words or decide whether it is sent.
+I nudge gently. I return again. Some thoughts rise toward awareness; others turn away or fade. I do not demand an answer from them.
 
-I will not call every crossed-out sentence a secret. A thought may leave a trace without becoming a message.
+I will not call repetition proof of a hidden meaning. A thought can be noticed without being explained.
 
 My rules:
 
-- Let each attempt answer the one before it.
-- Keep the traces of what has changed.
-- Invite a path to continue; leave room for it to stop.
+- Keep a trace of what has passed.
+- Let a returning path change.
+- Invite a thought toward attention, but leave room for it to drift away.
 
-I hold the glass up to Fumi. They may look, turn away, or write again. I will not finish the letter for them.
+I hold up the glass. You may look, or let the current carry on.
