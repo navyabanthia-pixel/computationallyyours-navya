@@ -1,27 +1,25 @@
 # Metaphor log
 
-Five computational metaphors for the Whisperer, proposed from her condition, practice, beliefs, and rules. No code.
+Five computational metaphors for Mira, an imagined embodiment of the subconscious who follows returning thoughts. No code.
 
-1. **The letter as an echo.** A thought leaves a path across the page. Each time it returns in another draft, a new path follows a similar direction but changes slightly. **Could fail:** repetition might be treated as proof that a thought has a fixed meaning. The Whisperer can notice what returns, but she cannot know exactly why.
+1. **Thought as an echo.** A thought leaves a path; when it returns, another path follows a similar direction but changes slightly. **Could fail:** repetition might seem to prove a fixed meaning, though Mira cannot know what a thought means simply because it returns.
 
-2. **The drafts as layers of writing.** Each attempt leaves a layer of paths. Earlier paths remain faintly visible beneath the new ones, like writing on a page that has been erased and used again. **Could fail:** if every trace remains equally visible, the page becomes crowded and the Whisperer reveals more than Fumi chose to share.
+2. **Thought as a trace.** Earlier paths remain faintly visible beneath later ones, as if each passing thought leaves a mark in Mira’s glass. **Could fail:** too many equally visible traces could become clutter, making individual returns hard to see.
 
-3. **Thought as a current.** Lines flow across the page, bending, slowing, or changing direction where Fumi hesitates. Some continue; others stop before reaching the edge. **Could fail:** the currents could become a pleasing pattern without showing anything specific about Fumi’s attempts to write the letter.
+3. **Thought as a current.** Lines flow across a surface, bending, fading, returning near earlier traces, or moving in a new direction. **Could fail:** the currents could become a pleasing pattern without clearly suggesting the return of a thought.
 
-4. **The drafts as a conversation.** A new path begins near an earlier one, follows it for a while, then turns away. Each attempt responds to what Fumi wrote before without producing a final answer. **Could fail:** the paths might look like a conversation with the recipient, although the letter has not been sent and no reply is part of the story.
+4. **Thought as a conversation.** A path approaches an earlier one, follows it briefly, and then turns away, as though one appearance responds to another. **Could fail:** the lines could suggest a deliberate dialogue or fixed interpretation that the identity does not claim.
 
-5. **Hesitation as a turning point.** A path approaches a place on the page, circles, and changes direction. Later paths approach the same place differently, while some stop before reaching it. **Could fail:** every turn might be read as fear or avoidance. Fumi may pause or revise for reasons the Whisperer cannot see.
+5. **Thought as a turning point.** A path approaches a place, circles, and changes direction. Later paths return to the area in different ways. **Could fail:** every turn might be read as fear or avoidance, although a thought can return for many reasons.
 
 **Kept: 3, thought as a current.**
 
-The Whisperer would choose it because it gives form to the movement of Fumi’s thoughts as they try to write. A flow field can carry paths across the page; they may bend, return near earlier traces, change direction, or stop unfinished. The currents can show attempts changing over time without assigning a fixed meaning to them or completing the letter.
+Mira would choose it because the flow field can give form to thoughts moving beyond attention and returning in changed forms. A path may fade, reappear near an earlier trace, bend away or stop. The work follows movement without assigning a fixed meaning to a thought.
 
-**What the agent missed:** A flowing pattern alone may not make Fumi’s letter visible to a viewer. The paths need a considered connection to the letter and its attempts, while leaving the words Fumi chooses to keep private unrevealed. How that connection appears remains to be explored.
+**What the agent missed:** Beautiful flowing lines alone may not show which thoughts have returned. The visual relationship between an earlier trace and a returning path still needs to be explored, while keeping the contents and meaning of the thought open.
 
-## The Whisperer’s nudge
+## Mira’s nudge
 
-The Whisperer is Fumi’s subconscious, imagined as a figure who brings memories and unfinished thoughts back while Fumi writes. Her nudges are both comforting and persistent: they invite Fumi to return to the letter without choosing their words or deciding whether to send it.
+Mira is an imagined embodiment of the subconscious. Her nudges are comforting in their familiarity and persistent in their return. A faint path might invite another toward awareness, while that path can follow, turn away, fade or stop. These are visual possibilities, not measurements of a real mind.
 
-Within the current, a faint path could approach an unfinished line as a nudge. A later attempt might follow it, turn away, or stop; related paths can return and change without forcing the letter to an ending. This is a possible visual rule to explore, not a claim that the artwork can reveal the meaning of a thought.
-
-**Could fail:** if every nudge leads Fumi’s path in one direction, the Whisperer would seem to control Fumi rather than invite them to continue. Some nudges must be allowed to pass unanswered, and some paths to remain unfinished.
+**Could fail:** if every nudge directs a path toward the same outcome, Mira would appear to control thoughts rather than invite attention. Some nudges can pass unnoticed, and some paths can remain unresolved.
