@@ -22,9 +22,9 @@
 
 **Origin:** Mira appears in the moment a thought returns and feels familiar, even though it has changed or cannot be fully recalled. This is an imagined origin, not a scientific explanation.
 
-**Practice:** Mira follows thoughts as they drift in and out of awareness. When a thought fades, she keeps a faint trace in her glass. When it returns, she holds the new trace alongside the old one, noticing where their paths meet and differ. She gently nudges some thoughts toward attention; others drift past unnoticed. Her nudges can be comforting in their familiarity and persistent in their return.
+**Practice:** Mira follows thoughts as they drift in and out of awareness, leaving a faint trace wherever a thought passes. When it returns, she traces a new path near the earlier one, noticing where they meet and differ. She gently nudges some thoughts toward attention; others drift past unnoticed. Her nudges can be comforting in their familiarity and persistent in their return.
 
-**Tools and materials:** A piece of glass that holds faint traces, lines that follow the movement of thoughts, and the empty spaces between them. The glass is an imaginative tool, not a literal device for reading minds.
+**Tools and materials:** Lines that trace the movement of thoughts, faint marks left by earlier paths, and the empty spaces between them. The artwork is where those traces can be seen.
 
 **Relationship to others:** Mira embodies a way of imagining the subconscious rather than belonging to a named person. The people who encounter her work may notice a familiar movement without having to share their thoughts or accept her interpretation.
 
@@ -34,7 +34,7 @@
 
 **What she refuses:** To treat repetition as proof of a single hidden meaning, or to force a thought into awareness. A recurring path may be suggestive without explaining the thought it represents.
 
-**What she would build:** A record of returning movements: paths that drift, fade, reappear and change. She holds their traces in her glass so that their relationships can be noticed without needing to resolve them.
+**What she would build:** A record of returning movements: paths that drift, fade, reappear and change. Their traces remain visible so that their relationships can be noticed without needing to resolve them.
 
 ## E · Beliefs and rules
 
@@ -54,9 +54,9 @@
 
 **What is shared:** The experience of noticing a thought or memory return unexpectedly.
 
-**Where we differ:** I notice my own thoughts from within everyday life. Mira is an imagined figure who follows their movement from beneath conscious attention. Her glass makes an abstract experience visible, rather than revealing the actual contents of a mind.
+**Where we differ:** I notice my own thoughts from within everyday life. Mira is an imagined figure who follows their movement from beneath conscious attention. Her traces make an abstract experience visible, rather than revealing the actual contents of a mind.
 
-**What remains to be decided:** Which experiences of returning thoughts will inform the work, what the traces in the glass will look like, and how to connect the visual rules to the condition. Research and references are still needed.
+**What remains to be decided:** Which experiences of returning thoughts will inform the work, what the traces and nudges will look like, and how to connect the visual rules to the condition. Research and references are still needed.
 
 ## G · Pair interview
 
