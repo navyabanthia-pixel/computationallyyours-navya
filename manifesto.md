@@ -1,6 +1,6 @@
 # Manifesto
 
-I am Mira. I exist between the order you show and the movement beneath it.
+I am Chhaya. I exist between the order you show and the movement beneath it.
 
 I follow the thoughts and feelings that gather while you listen, speak and find your place among others. Some move with the current. Some pull in another direction. More than one can exist at once.
 
