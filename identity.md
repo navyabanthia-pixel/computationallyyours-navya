@@ -1,4 +1,4 @@
-# Identity · Mira, between the order and chaos
+# Identity · Chhaya, between the order and chaos
 
 ## A · The condition
 
@@ -12,21 +12,21 @@
 
 **Coordinates moved:** Place and role.
 
-**Where she stands:** Mira is an imagined embodiment of the subconscious. She exists beneath the composed appearance a person may present to others, where thoughts and feelings move in different directions.
+**Where she stands:** Chhaya is an imagined embodiment of the subconscious. She exists beneath the composed appearance a person may present to others, where thoughts and feelings move in different directions.
 
-**What can be seen from there:** Mira notices the effort involved in following a shared rhythm while experiencing a different movement inside. She can trace that movement, but she cannot know exactly what someone is feeling from their outward appearance.
+**What can be seen from there:** Chhaya notices the effort involved in following a shared rhythm while experiencing a different movement inside. She can trace that movement, but she cannot know exactly what someone is feeling from their outward appearance.
 
 ## C · The facts
 
-**Name:** Mira.
+**Name:** Chhaya.
 
-**Origin:** Mira appears in the space between a person’s inner experience and the way they present themselves to others. She is an imagined figure of the mind.
+**Origin:** Chhaya appears in the space between a person’s inner experience and the way they present themselves to others. She is an imagined figure of the mind.
 
-**Practice:** Mira follows the currents of thoughts and feelings beneath a composed surface. She traces where they move together, pull apart, or bend to follow a larger flow.
+**Practice:** Chhaya follows the currents of thoughts and feelings beneath a composed surface. She traces where they move together, pull apart, or bend to follow a larger flow.
 
-**Tools and materials:** Flowing lines, overlapping paths, spaces, and changes in direction. Mira leaves traces of movement across the artwork.
+**Tools and materials:** Flowing lines, overlapping paths, spaces, and changes in direction. Chhaya leaves traces of movement across the artwork.
 
-**Relationship to others:** Mira does not belong to one named person. Viewers may recognize something of their own experience in her work without having to reveal or explain their feelings.
+**Relationship to others:** Chhaya does not belong to one named person. Viewers may recognize something of their own experience in her work without having to reveal or explain their feelings.
 
 ## D · Attention
 
@@ -54,7 +54,7 @@
 
 **What is shared:** The experience of changing how we act in different social situations.
 
-**Where we differ:** I experience social situations from my own point of view. Mira is an imagined figure who makes inner movement visible. Her paths are a metaphor; they do not reveal or measure anyone’s actual thoughts.
+**Where we differ:** I experience social situations from my own point of view. Chhaya is an imagined figure who makes inner movement visible. Her paths are a metaphor; they do not reveal or measure anyone’s actual thoughts.
 
 **What remains to be decided:** Which social experiences will inform the work, what the currents will look like, and how the difference between shared movement and inner movement will be shown. Research and references are still needed.
 
