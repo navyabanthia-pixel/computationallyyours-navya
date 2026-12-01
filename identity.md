@@ -18,7 +18,9 @@
 
 ## C · The facts
 
-**Name:** Chhaya.
+**Name:** Chhaya, meaning “shadow.” The name is inspired by a story in Hindu mythology in which Sanjna, unable to bear the sun god Surya’s heat, leaves Chhaya in her place.
+
+Like a shadow, the subconscious is not something we can physically hold or see on its own, yet it is present in our lives. It is part of the thoughts and feelings we experience, even when we are not fully aware of them.
 
 **Origin:** Chhaya appears in the space between a person’s inner experience and the way they present themselves to others. She is an imagined figure of the mind.
 
