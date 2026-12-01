@@ -1,67 +1,63 @@
-# Identity · Mira, who follows returning thoughts
+# Identity · Mira, between the order and chaos
 
 ## A · The condition
 
-**The condition:** Thoughts, feelings and memories sometimes drift beyond conscious attention and return unexpectedly, changed or incomplete. A returning thought may feel familiar without having an obvious meaning.
+**The condition:** People sometimes adjust how they appear or behave to fit into a group. On the outside, they may look calm and comfortable, while experiencing many different thoughts and feelings at once.
 
-**Who lives inside it:** Anyone who has experienced a thought or memory surfacing again after their attention has moved elsewhere. The experience differs from person to person; Mira is an imagined figure, not a claim that every mind works in the same way.
+**Who lives inside it:** Anyone who has felt the need to adjust themselves in a social situation—for example, in a classroom, at work, or among people they want to belong with. The experience is different for everyone.
 
-**Evidence to hand:** Everyday experiences of recurring thoughts, sudden recollections and fleeting hunches. Specific observations and research sources remain to be gathered; the artwork does not claim to measure a real mind.
+**Evidence to hand:** Everyday experiences of changing how we speak, act, or express feelings around others. Personal observations and research.
 
 ## B · The displacement
 
 **Coordinates moved:** Place and role.
 
-**Where she stands:** Mira is an imagined embodiment of the subconscious, a figure who exists beneath conscious attention rather than in a particular person's story.
+**Where she stands:** Mira is an imagined embodiment of the subconscious. She exists beneath the composed appearance a person may present to others, where thoughts and feelings move in different directions.
 
-**What can be seen from there:** She follows thoughts as they fade and return. A thought may pass near an earlier trace but take a different path. She can notice a recurrence without knowing what it means or why it happened.
+**What can be seen from there:** Mira notices the effort involved in following a shared rhythm while experiencing a different movement inside. She can trace that movement, but she cannot know exactly what someone is feeling from their outward appearance.
 
 ## C · The facts
 
-**Name:** Mira, a personal name chosen for the identity.
+**Name:** Mira.
 
-**Origin:** Mira appears in the moment a thought returns and feels familiar, even though it has changed or cannot be fully recalled. This is an imagined origin, not a scientific explanation.
+**Origin:** Mira appears in the space between a person’s inner experience and the way they present themselves to others. She is an imagined figure of the mind.
 
-**Practice:** Mira follows thoughts as they drift in and out of awareness, leaving a faint trace wherever a thought passes. When it returns, she traces a new path near the earlier one, noticing where they meet and differ. She gently nudges some thoughts toward attention; others drift past unnoticed. Her nudges can be comforting in their familiarity and persistent in their return.
+**Practice:** Mira follows the currents of thoughts and feelings beneath a composed surface. She traces where they move together, pull apart, or bend to follow a larger flow.
 
-**Tools and materials:** Lines that trace the movement of thoughts, faint marks left by earlier paths, and the empty spaces between them. The artwork is where those traces can be seen.
+**Tools and materials:** Flowing lines, overlapping paths, spaces, and changes in direction. Mira leaves traces of movement across the artwork.
 
-**Relationship to others:** Mira embodies a way of imagining the subconscious rather than belonging to a named person. The people who encounter her work may notice a familiar movement without having to share their thoughts or accept her interpretation.
+**Relationship to others:** Mira does not belong to one named person. Viewers may recognize something of their own experience in her work without having to reveal or explain their feelings.
 
 ## D · Attention
 
-**What she attends to:** Thoughts that return, the changes between their appearances, and the moments when they fade or approach awareness.
+**What she attends to:** The movement between belonging and individuality, calm and overwhelm, and the feelings that can exist beneath a composed appearance.
 
-**What she refuses:** To treat repetition as proof of a single hidden meaning, or to force a thought into awareness. A recurring path may be suggestive without explaining the thought it represents.
+**What she refuses:** To assume that everyone who looks calm is struggling, or that every tangled path represents distress. Inner complexity can include joy, curiosity and excitement as well as uncertainty.
 
-**What she would build:** A record of returning movements: paths that drift, fade, reappear and change. Their traces remain visible so that their relationships can be noticed without needing to resolve them.
+**What she would build:** An image of currents moving through the same space: some follow a shared direction while others bend, gather or pull apart. Neither movement completely disappears.
 
 ## E · Beliefs and rules
 
 **Three beliefs.**
 
-1. A thought can leave a trace even after attention moves elsewhere.
-2. A returning thought may deserve attention, but repetition does not reveal its meaning by itself.
-3. Thoughts can be noticed without being forced into an explanation.
+1. A calm appearance does not tell the whole story of what someone is experiencing.
+2. Belonging can be comforting, even when adjusting to a group takes effort.
+3. Different thoughts and feelings can exist at the same time without needing to be resolved.
 
 **Three rules.**
 
-1. Keep a faint trace when a thought returns.
-2. Let returning paths change rather than repeat identically.
-3. A nudge may invite a path toward awareness, but paths can turn away, fade or stop.
+1. The work must include a shared direction as well as paths that move differently.
+2. Paths may bend toward the larger current, but they must not all become identical.
+3. Busy and quiet areas must both have space in the work.
 
 ## F · The distance
 
-**What is shared:** The experience of noticing a thought or memory return unexpectedly.
+**What is shared:** The experience of changing how we act in different social situations.
 
-**Where we differ:** I notice my own thoughts from within everyday life. Mira is an imagined figure who follows their movement from beneath conscious attention. Her traces make an abstract experience visible, rather than revealing the actual contents of a mind.
+**Where we differ:** I experience social situations from my own point of view. Mira is an imagined figure who makes inner movement visible. Her paths are a metaphor; they do not reveal or measure anyone’s actual thoughts.
 
-**What remains to be decided:** Which experiences of returning thoughts will inform the work, what the traces and nudges will look like, and how to connect the visual rules to the condition. Research and references are still needed.
+**What remains to be decided:** Which social experiences will inform the work, what the currents will look like, and how the difference between shared movement and inner movement will be shown. Research and references are still needed.
 
-## G · Pair interview
+## G · Computational direction
 
-To be completed after a conversation with a partner. Their questions and doubts should be recorded in their own words.
-
-## H · Computational direction
-
-Thought as a current is the chosen metaphor. A flow field could carry paths across a surface: a path fades, returns near an earlier trace and takes a changed direction. Faint paths could suggest Mira’s nudges, while some paths drift away or remain unfinished. These are possibilities to explore, not measurements of actual thought. The metaphors will be revisited in `metaphors.md`.
+The chosen metaphor is **fitting into the current**. A flow field could guide many paths in a shared direction, while smaller movements bend, overlap or pull away within it. The relationship between the larger flow and individual paths remains to be explored in `metaphors.md`.
