@@ -1,25 +1,21 @@
 # Metaphor log
 
-Five computational metaphors for Mira, an imagined embodiment of the subconscious who follows returning thoughts. No code.
+Five computational metaphors for Mira, an imagined embodiment of the inner experience of fitting into a group. No code.
 
-1. **Thought as an echo.** A thought leaves a path; when it returns, another path follows a similar direction but changes slightly. **Could fail:** repetition might seem to prove a fixed meaning, though Mira cannot know what a thought means simply because it returns.
+1. **Fitting into the current.** Many paths share a direction, while smaller paths bend, overlap or pull away within the flow. **Could fail:** the shared current could seem like a rule that everyone must follow, making belonging appear only restrictive.
 
-2. **Thought as a trace.** Earlier paths remain faintly visible beneath later ones, as Mira leaves a faint mark wherever a thought passes. **Could fail:** too many equally visible traces could become clutter, making individual returns hard to see.
+2. **A calm surface over a busy depth.** Smooth lines sit alongside or above tangled paths, suggesting a composed appearance and a more complex inner experience. **Could fail:** it could imply that everyone who appears calm is hiding distress.
 
-3. **Thought as a current.** Lines flow across a surface, bending, fading, returning near earlier traces, or moving in a new direction. **Could fail:** the currents could become a pleasing pattern without clearly suggesting the return of a thought.
+3. **A weave.** Paths cross and separate, forming a shared pattern without becoming identical. **Could fail:** the finished pattern might make fitting in look effortless or imply that every difference must be woven into the group.
 
-4. **Thought as a conversation.** A path approaches an earlier one, follows it briefly, and then turns away, as though one appearance responds to another. **Could fail:** the lines could suggest a deliberate dialogue or fixed interpretation that the identity does not claim.
+4. **A mask.** An ordered field partly covers a more irregular one. **Could fail:** it could suggest that a person’s outward behaviour is always false, rather than one part of how they relate to others.
 
-5. **Thought as a turning point.** A path approaches a place, circles, and changes direction. Later paths return to the area in different ways. **Could fail:** every turn might be read as fear or avoidance, although a thought can return for many reasons.
+5. **A tide.** Paths move towards and away from a larger flow, changing how closely they travel with it. **Could fail:** the regular rhythm could make a varied social experience seem too predictable.
 
-**Kept: 3, thought as a current.**
+**Kept: 1, fitting into the current.**
 
-Mira would choose it because the flow field can give form to thoughts moving beyond attention and returning in changed forms. A path may fade, reappear near an earlier trace, bend away or stop. The work follows movement without assigning a fixed meaning to a thought.
+Mira would choose it because a flow field can show a shared direction and different movements within it. Some paths may bend towards the larger flow; others may overlap, move apart, or find space beside it. The artwork can show the effort of belonging without deciding exactly what any path means.
 
-**What the agent missed:** Beautiful flowing lines alone may not show which thoughts have returned. The visual relationship between an earlier trace and a returning path still needs to be explored, while keeping the contents and meaning of the thought open.
+**What the agent missed:** Fitting in is not always uncomfortable. The shared current could also feel supportive or familiar. The work needs space for belonging and inner complexity without assuming that one cancels out the other.
 
-## Mira’s nudge
-
-Mira is an imagined embodiment of the subconscious. Her nudges are comforting in their familiarity and persistent in their return. A faint path might invite another toward awareness, while that path can follow, turn away, fade or stop. These are visual possibilities, not measurements of a real mind.
-
-**Could fail:** if every nudge directs a path toward the same outcome, Mira would appear to control thoughts rather than invite attention. Some nudges can pass unnoticed, and some paths can remain unresolved.
+**What remains to be explored:** How viewers will distinguish the shared flow from the smaller movements, and how changes in spacing, direction or density can communicate their relationship.
