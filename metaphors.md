@@ -1,6 +1,6 @@
 # Metaphor log
 
-Five computational metaphors for Mira, an imagined embodiment of the inner experience of fitting into a group. No code.
+Five computational metaphors for Chhaya, an imagined embodiment of the inner experience of fitting into a group. No code.
 
 1. **Fitting into the current.** Many paths share a direction, while smaller paths bend, overlap or pull away within the flow. **Could fail:** the shared current could seem like a rule that everyone must follow, making belonging appear only restrictive.
 
@@ -14,7 +14,7 @@ Five computational metaphors for Mira, an imagined embodiment of the inner exper
 
 **Kept: 1, fitting into the current.**
 
-Mira would choose it because a flow field can show a shared direction and different movements within it. Some paths may bend towards the larger flow; others may overlap, move apart, or find space beside it. The artwork can show the effort of belonging without deciding exactly what any path means.
+Chhaya would choose it because a flow field can show a shared direction and different movements within it. Some paths may bend towards the larger flow; others may overlap, move apart, or find space beside it. The artwork can show the effort of belonging without deciding exactly what any path means.
 
 **What the agent missed:** Fitting in is not always uncomfortable. The shared current could also feel supportive or familiar. The work needs space for belonging and inner complexity without assuming that one cancels out the other.
 
