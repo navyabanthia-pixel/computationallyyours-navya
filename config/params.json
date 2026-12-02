@@ -1,5 +1,5 @@
 {
-  "title": "Between the order and chaos",
+  "title": "Between the order and chaos · Version 2",
   "identity": "Chhaya",
   "paper": {
     "name": "A2",
@@ -15,9 +15,9 @@
       "label": "Number of swirls",
       "type": "range",
       "min": 1,
-      "max": 5,
+      "max": 10,
       "step": 1,
-      "value": 3,
+      "value": 7,
       "reason": "Different movements can share one space."
     },
     {
