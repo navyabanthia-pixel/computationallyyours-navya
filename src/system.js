@@ -11,7 +11,7 @@ export function draw(pen, p, chance, page) {
     centres.push({ x: 0.12 + 0.76 * ((i + 0.5) / count), y: 0.26 + chance.random() * 0.48, direction: i % 2 ? -1 : 1 });
   }
   for (let colour = 0; colour < palette.length; colour++) {
-    pen.stroke(palette[colour]).weight(0.06);
+    pen.stroke(palette[colour]).weight(0.14);
     for (let i = colour; i < lines; i += palette.length) {
       let x = chance.random(), y = chance.random();
       const points = [];
