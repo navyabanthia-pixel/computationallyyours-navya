@@ -11,6 +11,22 @@
   "seed": 1,
   "params": [
     {
+      "key": "emotion",
+      "label": "Emotion",
+      "type": "select",
+      "options": [
+        "Mixed feelings",
+        "Anger",
+        "Sadness",
+        "Joy",
+        "Anxiety",
+        "Feeling left out",
+        "Calm"
+      ],
+      "value": "Mixed feelings",
+      "reason": "Choose one feeling to lead, or let different feelings flow together."
+    },
+    {
       "key": "swirls",
       "label": "Number of swirls",
       "type": "range",
