@@ -4,4 +4,4 @@
 
 [Version 3](https://navyabanthia-pixel.github.io/computationallyyours-navya/?fresh=20261203#seed=1&emotion=Calm&swirls=8&lines=2000)
 
-[Version 4](https://navyabanthia-pixel.github.io/computationallyyours-navya/version-4/?view=crossing-clean)
+[Version 4](https://navyabanthia-pixel.github.io/computationallyyours-navya/version-4/?ui=press-v4)
