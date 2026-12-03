@@ -1,19 +1,17 @@
 # Chhaya · Artwork versions
 
-These are experiments, so each version can be explored and developed further.
+## Version 1
 
-## Version 1 · Black and white
+[Open Version 1](https://navyabanthia-pixel.github.io/computationallyyours-navya/#seed=2818&swirls=5&strength=1.7&lines=2500)
 
-The first flow-field and vortex experiment. [Open the saved Version 1 record](version-1.md). It links to the preserved project files; it is not currently a separate interactive page.
+## Version 2
 
-## Version 2 · Emotion colours
+[Open Version 2](https://navyabanthia-pixel.github.io/computationallyyours-navya/previous/)
 
-- [Open the earlier colour experiment](https://navyabanthia-pixel.github.io/computationallyyours-navya/previous/) — choose an emotion and try its different shades.
-- [Open the blended-colour experiment](https://navyabanthia-pixel.github.io/computationallyyours-navya/) — colours change gradually across the artwork.
-- [See the original Version 2 checkpoint](version-2.md) — the saved project files from before these later colour experiments.
+## Version 3
 
-## Version 3 · Curl noise and flow field
+[Open Version 3](https://navyabanthia-pixel.github.io/computationallyyours-navya/#seed=1&emotion=Calm&swirls=8&lines=2000)
 
-[Open Version 3](https://navyabanthia-pixel.github.io/computationallyyours-navya/version-3/) — experiment with emotion, movement, shared current, and the number of lines.
+Versions 1 and 3 are different settings on the same live artwork. If that artwork changes, both links may show the updated artwork.
 
 [Back to the repository](README.md)
