@@ -151,6 +151,16 @@ function tab(name) {
 // ---------- start ----------
 fetch("config/params.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (c) {
   config = c; config.params = config.params || [];
+  var artworkVersion = new URLSearchParams(location.search).get("version");
+  if (artworkVersion === "1" || artworkVersion === "2") {
+    config.artworkVersion = artworkVersion;
+    config.title = "Between the order and chaos · Version " + artworkVersion;
+    if (artworkVersion === "1") {
+      config.seed = 2818;
+      config.params = config.params.filter(function (p) { return p.key !== "emotion"; });
+      config.params.forEach(function (p) { if (p.key === "swirls") p.value = 5; if (p.key === "strength") p.value = 1.7; if (p.key === "lines") p.value = 2500; });
+    } else { config.seed = 4; }
+  }
   values = defaults(config);
   var h = readHash();
   config.params.forEach(function (p) { if (h[p.key] != null) values[p.key] = coerce(p, h[p.key]); });
