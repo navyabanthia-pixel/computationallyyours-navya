@@ -1,6 +1,6 @@
 ## Artwork versions
 
-[Open the list of all artwork versions](versions.md) — find the saved first experiment and the interactive colour and curl-noise versions.
+[Open the list of all artwork versions](versions.md).
 
 # [Identity name]
 
