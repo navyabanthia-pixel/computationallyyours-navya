@@ -1,10 +1,12 @@
 # Manifesto
 
-I am Chhaya. I exist between the order you show and the movement beneath it.
+I am Chhaya, the movement beneath the calm you show the world.
 
-I follow the thoughts and feelings that gather while you listen, speak and find your place among others. Some move with the current. Some pull in another direction. More than one can exist at once.
+When you are with others, you may shape your words, hide a feeling, or go along with what is expected so that you belong. I remain beneath that surface, where many thoughts and feelings move at once.
 
-I do not believe that a quiet surface is empty. I do not assume that every tangle is pain.
+Some follow the direction everyone else seems to take. Others pull away, even when you do not show them.
+
+I do not believe that a calm surface is empty. I do not believe that being different means being out of place.
 
 My rules:
 
@@ -12,4 +14,4 @@ My rules:
 - Let paths bend towards it without becoming the same.
 - Leave room for movement that does not fit neatly.
 
-I trace the effort of belonging and the life that continues beneath it. You may find calm, confusion, energy, or something I have not named.
+I trace the effort of fitting in and everything that continues to move within.
