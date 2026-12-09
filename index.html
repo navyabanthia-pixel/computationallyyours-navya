@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>const legacy = new URLSearchParams(location.search); if (!legacy.has("version") && !legacy.has("fresh") && !location.hash) location.replace("version-4/");</script>
+<script>const legacy = new URLSearchParams(location.search); if (legacy.get("main") === "4" || (!legacy.has("version") && !legacy.has("fresh") && !location.hash)) location.replace("version-4/" + location.hash);</script>
 <title>Press · Computationally Yours</title>
 <meta name="description" content="A generative press: set the parameters, choose a seed, and print.">
 <link rel="stylesheet" href="press/press.css">
