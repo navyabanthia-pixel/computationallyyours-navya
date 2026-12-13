@@ -1,13 +1,23 @@
 # Manifesto
 
-I am Chhaya.
+I was here  
+before you learned to be  
+the person others hoped to see.
 
-I live beneath the calm face you show the world.
+Among the others,  
+you wear your quiet well.  
+I feel what moves beneath it.  
+You’re trying to find your place  
+while so much pulls you in different directions.
 
-You move through society trying to fit in, choosing what to show and what to keep to yourself. On the outside, you may appear composed. Inside, thoughts and feelings overlap, pull in different directions and gather all at once.
+I give that movement a shape.  
+Where feelings gather, my shadows grow.  
+Where there’s room between them, I let the light show.
 
-I give this hidden movement a shape.
+Not all that matters has a name.  
+Not every day will feel the same.  
+Yet even the things you cannot see  
+help shape the person you will be.
 
-My edges are irregular, because the calm you carry is human and imperfect. The darker places show many feelings coming together at once, while the lighter spaces represent moments when you are experiencing only a few.
-
-Even when you seem still, I am moving.
+Computationally yours,  
+Chhaya
