@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chhaya · 3D bust preview</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;background:#111;color:#eeeae0;font:14px ui-monospace,Consolas,monospace}
+    body{margin:0 auto;padding:20px;width:min(100%,960px)}
+    header,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    h1{margin:0;font:600 clamp(23px,4vw,36px) Arial,sans-serif}
+    a{color:inherit}
+    .controls{justify-content:flex-start;margin:16px 0 10px}
+    button,input{font:inherit;color:inherit;background:#191919;border:1px solid #777;padding:8px}
+    button{cursor:pointer}
+    #seed{width:8ch;text-align:center}
+    canvas{width:min(100%,720px);height:auto;display:block;aspect-ratio:1;margin:auto;background:#000;cursor:grab;touch-action:none}
+    canvas:active{cursor:grabbing}
+    canvas:focus-visible{outline:2px solid #a4cfff}
+    p{margin:10px 0;color:#bcbcbc}
+    ul{display:flex;flex-wrap:wrap;justify-content:center;gap:7px 18px;margin:10px auto 0;list-style:none;padding:0}
+    li{display:inline-flex;align-items:center;gap:7px}
+    li span{width:10px;height:10px;border-radius:50%}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chhaya · 3D bust</h1>
+    <a href="bust-preview.html">2D bust preview</a>
+  </header>
+  <main>
+    <div class="controls">
+      <label for="seed">Seed</label>
+      <button id="prev" type="button" aria-label="Previous seed">←</button>
+      <input id="seed" type="number" min="1" max="999999" value="1">
+      <button id="next" type="button" aria-label="Next seed">→</button>
+      <button id="play" type="button">Pause</button>
+    </div>
+    <p id="turn-help">Drag to turn the bust. With the image focused, the arrow keys turn it too.</p>
+    <canvas id="bust" width="760" height="760" tabindex="0" role="img" aria-label="Particles moving through a rotating three-dimensional bust" aria-describedby="turn-help"></canvas>
+    <ul id="colours" aria-label="Emotions in this seed"></ul>
+  </main>
+  <script>
+
+const attractorSystems = [
+  [-2.0, -2.0, -1.2, 2.0],
+  [1.4, -2.3, 2.4, -2.1],
+  [-2.24, 0.43, -0.65, -2.43],
+];
+
+function selectAttractor(seedNumber) {
+  let state = (seedNumber ^ 0x9e3779b9) >>> 0;
+  function random() {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  }
+
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const original = seedNumber === 1 && attempt === 0;
+    const base = attractorSystems[original ? 1 : Math.floor(random() * attractorSystems.length)];
+    const spread = original ? 0 : 0.48;
+    const coefficients = base.map(value => value + (random() - 0.5) * 2 * spread);
+    const startX = (random() - 0.5) * 0.2;
+    const startY = (random() - 0.5) * 0.2;
+    const [a, b, c, d] = coefficients;
+    const occupied = new Set();
+    let x = startX;
+    let y = startY;
+    let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+    for (let i = 0; i < 60000; i++) {
+      const nextX = Math.sin(a * y) - Math.cos(b * x);
+      y = Math.sin(c * x) - Math.cos(d * y);
+      x = nextX;
+      if (i >= 40000) {
+        occupied.add((Math.round(y * 40) + 80) * 161 + Math.round(x * 40) + 80);
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        bottom = Math.min(bottom, y);
+        top = Math.max(top, y);
+      }
+    }
+    const width = right - left;
+    const height = top - bottom;
+    if (occupied.size > 5000 && Math.min(width, height) > 0.35 * Math.max(width, height)) {
+      return { coefficients, startX, startY };
+    }
+  }
+  return { coefficients: attractorSystems[1], startX: 0.1, startY: 0.1 };
+}
+
+function makeOrbit(seedNumber, count) {
+  const { coefficients: [a, b, c, d], startX, startY } = selectAttractor(seedNumber);
+  const points = new Float32Array(count * 2);
+  let x = startX, y = startY;
+  for (let i = -1000; i < count; i++) {
+    const nextX = Math.sin(a * y) - Math.cos(b * x);
+    y = Math.sin(c * x) - Math.cos(d * y);
+    x = nextX;
+    if (i >= 0) {
+      points[i * 2] = x;
+      points[i * 2 + 1] = y;
+    }
+  }
+  return points;
+}
+
+const colourStudies = [
+  [['Wonder', [95, 82, 235]], ['Longing', [212, 75, 225]], ['Tenderness', [253, 181, 124]]],
+  [['Vulnerability', [158, 51, 125]], ['Affection', [255, 181, 196]], ['Trust', [224, 159, 238]]],
+  [['Anxiety', [34, 102, 190]], ['Calm', [147, 242, 230]], ['Hope', [156, 182, 246]]],
+  [['Unease', [77, 105, 39]], ['Curiosity', [225, 235, 94]], ['Caution', [71, 165, 157]]],
+  [['Anger', [180, 25, 69]], ['Excitement', [255, 141, 104]], ['Resolve', [244, 192, 110]]],
+  [['Loneliness', [80, 77, 180]], ['Longing', [152, 105, 222]], ['Hope', [245, 179, 232]]],
+  [['Restlessness', [214, 99, 22]], ['Joy', [254, 181, 49]], ['Relief', [255, 243, 164]]],
+  [['Apprehension', [25, 119, 110]], ['Relief', [75, 194, 139]], ['Contentment', [202, 246, 173]]],
+  [['Grief', [62, 78, 158]], ['Acceptance', [178, 192, 237]], ['Longing', [132, 114, 202]]],
+  [['Doubt', [57, 79, 157]], ['Resolve', [154, 216, 236]], ['Hope', [103, 173, 223]]],
+  [['Envy', [44, 123, 101]], ['Admiration', [190, 232, 102]], ['Curiosity', [122, 190, 165]]],
+  [['Frustration', [159, 46, 85]], ['Courage', [255, 146, 121]], ['Determination', [220, 91, 154]]],
+  [['Nostalgia', [159, 79, 61]], ['Comfort', [255, 217, 157]], ['Melancholy', [174, 107, 180]]],
+  [['Awe', [87, 63, 192]], ['Playfulness', [239, 144, 228]], ['Delight', [241, 186, 132]]],
+  [['Melancholy', [63, 83, 181]], ['Hope', [118, 153, 241]], ['Anticipation', [202, 218, 255]]],
+  [['Embarrassment', [147, 52, 118]], ['Pride', [222, 91, 137]], ['Affection', [255, 194, 191]]],
+  [['Overwhelm', [41, 89, 172]], ['Curiosity', [44, 165, 199]], ['Ease', [168, 244, 219]]],
+  [['Grief', [72, 65, 157]], ['Gratitude', [151, 101, 198]], ['Acceptance', [232, 186, 226]]],
+  [['Homesickness', [61, 83, 168]], ['Comfort', [161, 221, 239]], ['Longing', [139, 133, 224]]],
+  [['Irritation', [170, 49, 83]], ['Spontaneity', [240, 133, 114]], ['Amusement', [253, 217, 165]]],
+  [['Envy', [56, 109, 68]], ['Hope', [190, 220, 119]], ['Admiration', [103, 186, 165]]],
+  [['Guardedness', [93, 69, 155]], ['Trust', [167, 134, 224]], ['Belonging', [230, 188, 240]]],
+  [['Disappointment', [55, 86, 147]], ['Tenderness', [167, 196, 241]], ['Hope', [190, 156, 226]]],
+  [['Defiance', [160, 42, 85]], ['Confidence', [216, 99, 155]], ['Ease', [252, 184, 190]]],
+  [['Uncertainty', [26, 111, 126]], ['Discovery', [141, 232, 215]], ['Anticipation', [103, 140, 229]]],
+  [['Worry', [118, 78, 183]], ['Relief', [185, 143, 230]], ['Gratitude', [251, 210, 230]]],
+  [['Longing', [104, 63, 158]], ['Anticipation', [235, 147, 214]], ['Hope', [238, 193, 166]]],
+  [['Overwhelm', [65, 72, 167]], ['Focus', [101, 142, 229]], ['Calm', [187, 218, 250]]],
+  [['Jealousy', [105, 109, 36]], ['Acceptance', [218, 225, 116]], ['Understanding', [130, 193, 141]]],
+  [['Impatience', [177, 70, 41]], ['Delight', [245, 136, 91]], ['Joy', [255, 219, 142]]],
+  [['Resentment', [142, 50, 91]], ['Compassion', [247, 180, 202]], ['Forgiveness', [235, 151, 137]]],
+  [['Disquiet', [65, 65, 160]], ['Awe', [130, 115, 226]], ['Wonder', [209, 180, 253]]],
+  [['Shyness', [129, 72, 163]], ['Pride', [233, 150, 217]], ['Courage', [244, 185, 141]]],
+  [['Vulnerability', [28, 114, 117]], ['Belonging', [74, 181, 147]], ['Contentment', [212, 239, 177]]],
+  [['Regret', [151, 61, 78]], ['Forgiveness', [250, 184, 154]], ['Acceptance', [230, 141, 167]]],
+  [['Tension', [76, 96, 175]], ['Curiosity', [108, 179, 230]], ['Surprise', [199, 238, 238]]],
+];
+
+function paletteForSeed(seedNumber) {
+  const index = seedNumber - 1;
+  const round = Math.floor(index / colourStudies.length);
+  return colourStudies[(index + round * 7) % colourStudies.length];
+}
+
+function cyclicRamp(stops) {
+  const steps = 128;
+  return Array.from({ length: steps * stops.length }, (_, index) => {
+    const stop = Math.floor(index / steps);
+    const fraction = (index % steps) / steps;
+    const next = stops[(stop + 1) % stops.length];
+    return stops[stop].map((value, channel) => value + (next[channel] - value) * fraction);
+  });
+}
+
+// Scanline limits for an undrawn right-facing bust. Values are fractions of the canvas.
+const bustProfile = [
+  [0, 0.43, 0.55], [0.025, 0.36, 0.63], [0.07, 0.30, 0.69],
+  [0.13, 0.27, 0.72], [0.20, 0.26, 0.73], [0.26, 0.27, 0.72],
+  [0.30, 0.28, 0.70], [0.34, 0.29, 0.73], [0.38, 0.30, 0.79],
+  [0.401, 0.31, 0.751], [0.425, 0.33, 0.721], [0.45, 0.34, 0.738],
+  [0.475, 0.35, 0.718], [0.506, 0.36, 0.738], [0.55, 0.37, 0.701],
+  [0.59, 0.37, 0.615], [0.64, 0.36, 0.561], [0.69, 0.34, 0.557],
+  [0.74, 0.30, 0.596], [0.79, 0.22, 0.674], [0.85, 0.13, 0.775],
+  [0.91, 0.075, 0.862], [0.96, 0.05, 0.912], [1, 0.04, 0.939],
+];
+
+const frontProfile = [
+  [0, 0.045], [0.055, 0.112], [0.14, 0.177], [0.23, 0.19],
+  [0.32, 0.181], [0.41, 0.147], [0.50, 0.119], [0.60, 0.092],
+  [0.69, 0.091], [0.75, 0.145], [0.81, 0.23], [0.88, 0.34], [1, 0.449],
+];
+const volumeResolution = 256;
+const particleCount = 18000;
+const shadeCount = 72;
+const fullTurn = Math.PI * 2;
+const homeAngle = Math.PI * 0.43;
+
+function sectionAt(rows, height, entry) {
+  let j = 0;
+  while (j < rows.length - 2 && height > rows[j + 1][0]) j++;
+  const start = rows[j];
+  const end = rows[j + 1];
+  const t = (height - start[0]) / (end[0] - start[0]);
+  return start[entry] + (end[entry] - start[entry]) * t;
+}
+
+const sections = Array.from({ length: volumeResolution + 1 }, (_, i) => {
+  const height = i / volumeResolution;
+  const back = sectionAt(bustProfile, height, 1);
+  const front = sectionAt(bustProfile, height, 2);
+  return [sectionAt(frontProfile, height, 1), (front - back) / 2, (front + back) / 2 - 0.5];
+});
+
+function wrapUnit(value) {
+  return (value % 1 + 1) % 1;
+}
+
+function makeParticles(seedNumber) {
+  const orbit = makeOrbit(seedNumber, particleCount);
+  const ramp = cyclicRamp(paletteForSeed(seedNumber).map(([, colour]) => colour));
+  let lowX = Infinity, highX = -Infinity, lowY = Infinity, highY = -Infinity;
+  for (let i = 0; i < orbit.length; i += 2) {
+    lowX = Math.min(lowX, orbit[i]);
+    highX = Math.max(highX, orbit[i]);
+    lowY = Math.min(lowY, orbit[i + 1]);
+    highY = Math.max(highY, orbit[i + 1]);
+  }
+
+  const groups = Array.from({ length: shadeCount }, (_, index) => ({
+    colour: 'rgba(' + ramp[Math.floor(index * ramp.length / shadeCount)].map(Math.round).join(',') + ',0.67)',
+    particles: [],
+  }));
+  let state = (seedNumber ^ 0x8ab231a5) >>> 0;
+  function random() {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  }
+  const colourOffset = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256;
+  for (let i = 0; i < orbit.length; i += 2) {
+    const u = (orbit[i] - lowX) / (highX - lowX);
+    const v = (highY - orbit[i + 1]) / (highY - lowY);
+    const azimuth = u * fullTurn + (random() - 0.5) * 0.24;
+    const radius = 0.74 + 0.25 * random();
+    const drift = random() * fullTurn;
+    const phase = wrapUnit(colourOffset + 1.12 * v + 0.22 * u + 0.09 * Math.sin(7 * u - 5 * v));
+    groups[Math.floor(phase * shadeCount)].particles.push({
+      v, azimuth, radius, drift, size: 0.65 + 0.6 * random(),
+    });
+  }
+  return groups;
+}
+
+function drawBust(context, size, groups, yaw, time) {
+  context.globalCompositeOperation = 'source-over';
+  context.fillStyle = '#000';
+  context.fillRect(0, 0, size, size);
+  context.globalCompositeOperation = 'lighter';
+
+  const rotationX = Math.cos(yaw);
+  const rotationZ = Math.sin(yaw);
+  const scale = size * 0.92;
+  for (const { colour, particles } of groups) {
+    if (particles.length === 0) continue;
+    context.fillStyle = colour;
+    context.beginPath();
+    for (const particle of particles) {
+      const pulse = Math.sin(time * 0.83 + particle.drift);
+      const v = particle.v + 0.027 * pulse * (4 * particle.v * (1 - particle.v));
+      const index = v * volumeResolution;
+      const row = Math.min(volumeResolution - 1, Math.floor(index));
+      const fraction = index - row;
+      const [width, depth, center] = sections[row];
+      const [nextWidth, nextDepth, nextCenter] = sections[row + 1];
+      const angle = particle.azimuth + time * 0.16 + 0.16 * Math.sin(8 * v - time * 0.62);
+      const x = (width + (nextWidth - width) * fraction) * particle.radius * Math.sin(angle);
+      const z = center + (nextCenter - center) * fraction +
+        (depth + (nextDepth - depth) * fraction) * particle.radius * Math.cos(angle);
+      const y = (v - 0.5) * 0.88;
+      const near = z * rotationX - x * rotationZ;
+      const perspective = 2.4 / (2.4 - near);
+      const screenX = size / 2 + (x * rotationX + z * rotationZ) * scale * perspective;
+      const screenY = size / 2 + y * scale * perspective;
+      const dot = size * 0.0022 * particle.size * perspective * (1 + 0.55 * near);
+      context.rect(screenX - dot / 2, screenY - dot / 2, dot, dot);
+    }
+    context.fill();
+  }
+  context.globalCompositeOperation = 'source-over';
+}
+const canvas = document.getElementById('bust');
+const context = canvas.getContext('2d');
+const seed = document.getElementById('seed');
+const legend = document.getElementById('colours');
+const play = document.getElementById('play');
+const params = new URLSearchParams(location.search);
+const maxSeed = 999999;
+function normalize(value) {
+  return Math.max(1, Math.min(maxSeed, Math.trunc(Number(value)) || 1));
+}
+seed.value = String(normalize(params.get('seed')));
+let groups;
+let yaw = homeAngle;
+let time = 0;
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let frame;
+let lastTime;
+let drag;
+
+function paint() {
+  drawBust(context, canvas.width, groups, yaw, time);
+}
+
+function loadSeed() {
+  const number = normalize(seed.value);
+  seed.value = String(number);
+  groups = makeParticles(number);
+  legend.replaceChildren();
+  for (const [emotion, colour] of paletteForSeed(number)) {
+    const item = document.createElement('li');
+    const dot = document.createElement('span');
+    dot.style.backgroundColor = 'rgb(' + colour.join(',') + ')';
+    dot.setAttribute('aria-hidden', 'true');
+    item.append(dot, emotion);
+    legend.appendChild(item);
+  }
+  paint();
+}
+
+function tick(now) {
+  if (!playing) return;
+  const delta = lastTime === undefined ? 0 : Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  time += delta;
+  if (!drag) yaw += delta * 0.26;
+  paint();
+  frame = requestAnimationFrame(tick);
+}
+
+function syncPlayback() {
+  play.textContent = playing ? 'Pause' : 'Play';
+  lastTime = undefined;
+  if (playing) frame = requestAnimationFrame(tick);
+  else cancelAnimationFrame(frame);
+}
+
+play.addEventListener('click', () => {
+  playing = !playing;
+  syncPlayback();
+});
+seed.addEventListener('change', loadSeed);
+document.getElementById('prev').addEventListener('click', () => {
+  seed.value = String(normalize(Number(seed.value) - 1));
+  loadSeed();
+});
+document.getElementById('next').addEventListener('click', () => {
+  seed.value = String(normalize(Number(seed.value) + 1));
+  loadSeed();
+});
+
+canvas.addEventListener('pointerdown', event => {
+  drag = { pointer: event.pointerId, x: event.clientX };
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointermove', event => {
+  if (!drag || drag.pointer !== event.pointerId) return;
+  yaw += (event.clientX - drag.x) * 0.012;
+  drag.x = event.clientX;
+  paint();
+});
+for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  canvas.addEventListener(name, event => {
+    if (drag?.pointer === event.pointerId) drag = undefined;
+  });
+}
+canvas.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  yaw += event.key === 'ArrowRight' ? 0.18 : -0.18;
+  paint();
+});
+loadSeed();
+syncPlayback();
+  </script>
+</body>
+</html>
