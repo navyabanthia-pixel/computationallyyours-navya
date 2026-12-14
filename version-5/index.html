@@ -89,6 +89,24 @@ const colourStudies = [
   [['Embarrassment', [147, 52, 118]], ['Pride', [222, 91, 137]], ['Affection', [255, 194, 191]]],
   [['Overwhelm', [41, 89, 172]], ['Curiosity', [44, 165, 199]], ['Ease', [168, 244, 219]]],
   [['Grief', [72, 65, 157]], ['Gratitude', [151, 101, 198]], ['Acceptance', [232, 186, 226]]],
+  [['Homesickness', [61, 83, 168]], ['Comfort', [161, 221, 239]]],
+  [['Irritation', [170, 49, 83]], ['Spontaneity', [240, 133, 114]], ['Amusement', [253, 217, 165]]],
+  [['Envy', [56, 109, 68]], ['Hope', [190, 220, 119]]],
+  [['Guardedness', [93, 69, 155]], ['Trust', [167, 134, 224]], ['Belonging', [230, 188, 240]]],
+  [['Disappointment', [55, 86, 147]], ['Tenderness', [167, 196, 241]]],
+  [['Defiance', [160, 42, 85]], ['Confidence', [216, 99, 155]], ['Ease', [252, 184, 190]]],
+  [['Uncertainty', [26, 111, 126]], ['Discovery', [141, 232, 215]]],
+  [['Worry', [118, 78, 183]], ['Relief', [185, 143, 230]], ['Gratitude', [251, 210, 230]]],
+  [['Longing', [104, 63, 158]], ['Anticipation', [235, 147, 214]]],
+  [['Overwhelm', [65, 72, 167]], ['Focus', [101, 142, 229]], ['Calm', [187, 218, 250]]],
+  [['Jealousy', [105, 109, 36]], ['Acceptance', [218, 225, 116]]],
+  [['Impatience', [177, 70, 41]], ['Delight', [245, 136, 91]], ['Joy', [255, 219, 142]]],
+  [['Resentment', [142, 50, 91]], ['Compassion', [247, 180, 202]]],
+  [['Disquiet', [65, 65, 160]], ['Awe', [130, 115, 226]], ['Wonder', [209, 180, 253]]],
+  [['Shyness', [129, 72, 163]], ['Pride', [233, 150, 217]]],
+  [['Vulnerability', [28, 114, 117]], ['Belonging', [74, 181, 147]], ['Contentment', [212, 239, 177]]],
+  [['Regret', [151, 61, 78]], ['Forgiveness', [250, 184, 154]]],
+  [['Tension', [76, 96, 175]], ['Curiosity', [108, 179, 230]], ['Surprise', [199, 238, 238]]],
 ];
 
 function paletteForSeed(seedNumber) {
@@ -202,7 +220,7 @@ const seed = document.getElementById('seed');
 const status = document.getElementById('status');
 const legend = document.getElementById('palette-legend');
 const defaultAmount = 500000;
-const sheetSeeds = [1, 4, 8, 11, 15, 16];
+const sheetSeeds = [1, 4, 8, 11, 15, 16, 19, 25, 34];
 const maxSeed = 999999;
 
 function currentSeed() {
