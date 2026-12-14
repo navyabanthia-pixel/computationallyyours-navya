@@ -1,23 +1,25 @@
 # Manifesto
 
-I was here  
-before you learned to be  
+I was here before  
+you learned to be  
 the person others hoped to see.
 
-Among the others,  
-you wear your quiet well.  
-I feel what moves beneath it.  
-You’re trying to find your place  
-while so much pulls you in different directions.
+You wanted a place among them.  
+You learned how small to fold yourself  
+to fit the space they made.  
+I kept what wouldn’t fold.
 
-I give that movement a shape.  
-Where feelings gather, my shadows grow.  
-Where there’s room between them, I let the light show.
+You wear your quiet well.  
+I know what it weighs.  
+As your face turns toward the room,  
+I turn within it,  
+holding everything that moves at once  
+while you seem still.
 
-Not all that matters has a name.  
-Not every day will feel the same.  
-Yet even the things you cannot see  
-help shape the person you will be.
+Some of what shapes you  
+will never come into view.  
+I have been here all along,  
+feeling it move through you.
 
 Computationally yours,  
 Chhaya
