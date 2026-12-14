@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chhaya · Poster preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 14px; background: #222; }
+    canvas { display: block; width: min(100%, calc(100svh - 28px), 1760px); height: auto; background: #fff; }
+  </style>
+</head>
+<body>
+  <canvas id="poster" width="1760" height="1760" role="img" aria-label="Square Chhaya poster showing fifteen different Version 5 seed artworks in four rows, with three images centred in the final row and white gutters"></canvas>
+  <script>
+
+const attractorSystems = [
+  [-2.0, -2.0, -1.2, 2.0],
+  [1.4, -2.3, 2.4, -2.1],
+  [-2.24, 0.43, -0.65, -2.43],
+];
+
+function selectAttractor(seedNumber) {
+  let state = (seedNumber ^ 0x9e3779b9) >>> 0;
+  function random() {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  }
+
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const original = seedNumber === 1 && attempt === 0;
+    const base = attractorSystems[original ? 1 : Math.floor(random() * attractorSystems.length)];
+    const spread = original ? 0 : 0.48;
+    const coefficients = base.map(value => value + (random() - 0.5) * 2 * spread);
+    const startX = (random() - 0.5) * 0.2;
+    const startY = (random() - 0.5) * 0.2;
+    const [a, b, c, d] = coefficients;
+    const occupied = new Set();
+    let x = startX;
+    let y = startY;
+    let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+    for (let i = 0; i < 60000; i++) {
+      const nextX = Math.sin(a * y) - Math.cos(b * x);
+      y = Math.sin(c * x) - Math.cos(d * y);
+      x = nextX;
+      if (i >= 40000) {
+        occupied.add((Math.round(y * 40) + 80) * 161 + Math.round(x * 40) + 80);
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        bottom = Math.min(bottom, y);
+        top = Math.max(top, y);
+      }
+    }
+    const width = right - left;
+    const height = top - bottom;
+    if (occupied.size > 5000 && Math.min(width, height) > 0.35 * Math.max(width, height)) {
+      return { coefficients, startX, startY };
+    }
+  }
+  return { coefficients: attractorSystems[1], startX: 0.1, startY: 0.1 };
+}
+
+function makeOrbit(seedNumber, count) {
+  const { coefficients: [a, b, c, d], startX, startY } = selectAttractor(seedNumber);
+  const points = new Float32Array(count * 2);
+  let x = startX, y = startY;
+  for (let i = -1000; i < count; i++) {
+    const nextX = Math.sin(a * y) - Math.cos(b * x);
+    y = Math.sin(c * x) - Math.cos(d * y);
+    x = nextX;
+    if (i >= 0) {
+      points[i * 2] = x;
+      points[i * 2 + 1] = y;
+    }
+  }
+  return points;
+}
+
+const colourStudies = [
+  [['Wonder', [95, 82, 235]], ['Longing', [212, 75, 225]], ['Tenderness', [251, 195, 246]]],
+  [['Vulnerability', [158, 51, 125]], ['Affection', [255, 181, 196]]],
+  [['Anxiety', [34, 102, 190]], ['Calm', [147, 242, 230]]],
+  [['Unease', [77, 105, 39]], ['Curiosity', [225, 235, 94]]],
+  [['Anger', [180, 25, 69]], ['Excitement', [255, 141, 104]]],
+  [['Loneliness', [80, 77, 180]], ['Longing', [152, 105, 222]], ['Hope', [245, 179, 232]]],
+  [['Restlessness', [214, 99, 22]], ['Joy', [254, 181, 49]], ['Relief', [255, 243, 164]]],
+  [['Apprehension', [25, 119, 110]], ['Relief', [75, 194, 139]], ['Contentment', [202, 246, 173]]],
+  [['Grief', [62, 78, 158]], ['Acceptance', [178, 192, 237]]],
+  [['Doubt', [57, 79, 157]], ['Resolve', [154, 216, 236]]],
+  [['Envy', [44, 123, 101]], ['Admiration', [190, 232, 102]]],
+  [['Frustration', [159, 46, 85]], ['Courage', [255, 146, 121]]],
+  [['Nostalgia', [159, 79, 61]], ['Comfort', [255, 217, 157]]],
+  [['Awe', [87, 63, 192]], ['Playfulness', [239, 144, 228]]],
+  [['Melancholy', [63, 83, 181]], ['Hope', [118, 153, 241]], ['Anticipation', [202, 218, 255]]],
+  [['Embarrassment', [147, 52, 118]], ['Pride', [222, 91, 137]], ['Affection', [255, 194, 191]]],
+  [['Overwhelm', [41, 89, 172]], ['Curiosity', [44, 165, 199]], ['Ease', [168, 244, 219]]],
+  [['Grief', [72, 65, 157]], ['Gratitude', [151, 101, 198]], ['Acceptance', [232, 186, 226]]],
+  [['Homesickness', [61, 83, 168]], ['Comfort', [161, 221, 239]]],
+  [['Irritation', [170, 49, 83]], ['Spontaneity', [240, 133, 114]], ['Amusement', [253, 217, 165]]],
+  [['Envy', [56, 109, 68]], ['Hope', [190, 220, 119]]],
+  [['Guardedness', [93, 69, 155]], ['Trust', [167, 134, 224]], ['Belonging', [230, 188, 240]]],
+  [['Disappointment', [55, 86, 147]], ['Tenderness', [167, 196, 241]]],
+  [['Defiance', [160, 42, 85]], ['Confidence', [216, 99, 155]], ['Ease', [252, 184, 190]]],
+  [['Uncertainty', [26, 111, 126]], ['Discovery', [141, 232, 215]]],
+  [['Worry', [118, 78, 183]], ['Relief', [185, 143, 230]], ['Gratitude', [251, 210, 230]]],
+  [['Longing', [104, 63, 158]], ['Anticipation', [235, 147, 214]]],
+  [['Overwhelm', [65, 72, 167]], ['Focus', [101, 142, 229]], ['Calm', [187, 218, 250]]],
+  [['Jealousy', [105, 109, 36]], ['Acceptance', [218, 225, 116]]],
+  [['Impatience', [177, 70, 41]], ['Delight', [245, 136, 91]], ['Joy', [255, 219, 142]]],
+  [['Resentment', [142, 50, 91]], ['Compassion', [247, 180, 202]]],
+  [['Disquiet', [65, 65, 160]], ['Awe', [130, 115, 226]], ['Wonder', [209, 180, 253]]],
+  [['Shyness', [129, 72, 163]], ['Pride', [233, 150, 217]]],
+  [['Vulnerability', [28, 114, 117]], ['Belonging', [74, 181, 147]], ['Contentment', [212, 239, 177]]],
+  [['Regret', [151, 61, 78]], ['Forgiveness', [250, 184, 154]]],
+  [['Tension', [76, 96, 175]], ['Curiosity', [108, 179, 230]], ['Surprise', [199, 238, 238]]],
+];
+
+function paletteForSeed(seedNumber) {
+  const index = seedNumber - 1;
+  const round = Math.floor(index / colourStudies.length);
+  return colourStudies[(index + round * 7) % colourStudies.length];
+}
+
+function emotionNames(seedNumber) {
+  return paletteForSeed(seedNumber).map(([emotion]) => emotion);
+}
+
+function showPalette(legend, seedNumber) {
+  legend.replaceChildren();
+  for (const [emotion, colour] of paletteForSeed(seedNumber)) {
+    const item = document.createElement('li');
+    const swatch = document.createElement('span');
+    swatch.setAttribute('aria-hidden', 'true');
+    swatch.style.backgroundColor = 'rgb(' + colour.join(',') + ')';
+    item.append(swatch, emotion);
+    legend.appendChild(item);
+  }
+}
+
+function colourRamp(stops) {
+  return Array.from({ length: 65 }, (_, index) => {
+    const position = index * (stops.length - 1) / 64;
+    const segment = Math.min(stops.length - 2, Math.floor(position));
+    const fraction = position - segment;
+    const weight = fraction * fraction * (3 - 2 * fraction);
+    return stops[segment].map((value, channel) =>
+      value + (stops[segment + 1][channel] - value) * weight);
+  });
+}
+
+function renderColour(context, size, seedNumber, count) {
+  const points = makeOrbit(seedNumber, count);
+  let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+  // Frame each seed using the same part of its orbit at every sample setting.
+  for (let i = 0; i < 200000; i += 2) {
+    left = Math.min(left, points[i]);
+    right = Math.max(right, points[i]);
+    bottom = Math.min(bottom, points[i + 1]);
+    top = Math.max(top, points[i + 1]);
+  }
+  const scale = size * (1010 / 1200) / Math.max(right - left, top - bottom);
+  const centerX = (left + right) / 2;
+  const centerY = (bottom + top) / 2;
+  const density = new Float32Array(size * size);
+  for (let i = 0; i < points.length; i += 2) {
+    const x = size / 2 + (points[i] - centerX) * scale;
+    const y = size / 2 - (points[i + 1] - centerY) * scale;
+    const col = Math.floor(x);
+    const row = Math.floor(y);
+    if (col < 1 || col >= size - 2 || row < 1 || row >= size - 2) continue;
+    const dx = x - col;
+    const dy = y - row;
+    const pixel = row * size + col;
+    density[pixel] += (1 - dx) * (1 - dy);
+    density[pixel + 1] += dx * (1 - dy);
+    density[pixel + size] += (1 - dx) * dy;
+    density[pixel + size + 1] += dx * dy;
+  }
+
+  const image = context.createImageData(size, size);
+  const ramp = colourRamp(paletteForSeed(seedNumber).map(([, colour]) => colour));
+  const angle = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256 * 2 * Math.PI;
+  const directionX = Math.cos(angle);
+  const directionY = Math.sin(angle);
+  const directionScale = 1.45 / (Math.abs(directionX) + Math.abs(directionY));
+  const brightness = Array.from({ length: 129 }, (_, index) => Math.pow(index / 128, 0.9));
+  // Keep the black background opaque. Only points in the orbit receive colour.
+  for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
+  for (let y = 1; y < size - 1; y++) {
+    for (let x = 1; x < size - 1; x++) {
+      const p = y * size + x;
+      const axis = density[p - 1] + density[p + 1] + density[p - size] + density[p + size];
+      const diagonal = density[p - size - 1] + density[p - size + 1] +
+        density[p + size - 1] + density[p + size + 1];
+      const deposit = density[p] * 0.39 + axis * 0.105 + diagonal * 0.0475;
+      if (deposit === 0) continue;
+
+      const hash = Math.imul((p ^ 0x9e3779b9) ^ (p >>> 11), 0x85ebca6b);
+      const tooth = ((hash ^ (hash >>> 16)) >>> 24) / 255;
+      const pressure = 0.75 + tooth * 0.5;
+      const graphite = 188 * (1 - Math.exp(-Math.max(0, deposit - 0.09) * 0.82));
+      const strength = Math.min(128, Math.round(128 * graphite * pressure / 210));
+      if (strength === 0) continue;
+
+      const unitX = x / size - 0.5;
+      const unitY = y / size - 0.5;
+      const projection = (unitX * directionX + unitY * directionY) * directionScale;
+      const wave = 0.12 * Math.sin(7 * unitX - 5 * unitY);
+      const position = 0.5 + projection + wave + 0.12 * (strength / 128 - 0.5);
+      const [red, green, blue] = ramp[Math.max(0, Math.min(64, Math.round(position * 64)))];
+      const light = brightness[strength];
+      const pixel = p * 4;
+      image.data[pixel] = Math.round(red * light);
+      image.data[pixel + 1] = Math.round(green * light);
+      image.data[pixel + 2] = Math.round(blue * light);
+    }
+  }
+  context.putImageData(image, 0, 0);
+}
+
+
+const poster = document.getElementById('poster');
+const context = poster.getContext('2d');
+const artwork = document.createElement('canvas');
+artwork.width = artwork.height = 1200;
+const artworkContext = artwork.getContext('2d');
+const rows = [[1,20,8,14],[30,28,34,11],[18,25,33,7],[4,16,5]];
+const pixelsPerInch = 40;
+const tile = 9.75 * pixelsPerInch;
+const gutter = pixelsPerInch;
+context.fillStyle = '#fff';
+context.fillRect(0, 0, poster.width, poster.height);
+context.imageSmoothingQuality = 'high';
+
+rows.forEach((seeds, row) => {
+  const rowWidth = seeds.length * tile + (seeds.length - 1) * gutter;
+  const left = (poster.width - rowWidth) / 2;
+  const top = gutter + row * (tile + gutter);
+  seeds.forEach((seed, column) => {
+    renderColour(artworkContext, artwork.width, seed, 500000);
+    context.drawImage(artwork, left + column * (tile + gutter), top, tile, tile);
+  });
+});
+  </script>
+</body>
+</html>
