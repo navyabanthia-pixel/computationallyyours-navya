@@ -12,7 +12,7 @@
     h1{margin:0;font:600 clamp(23px,4vw,36px) Arial,sans-serif}
     a{color:inherit}
     .controls{justify-content:flex-start;margin:16px 0 10px}
-    button,input{font:inherit;color:inherit;background:#191919;border:1px solid #777;padding:8px}
+    button,input,select{font:inherit;color:inherit;background:#191919;border:1px solid #777;padding:8px}
     button{cursor:pointer}
     #seed{width:8ch;text-align:center}
     canvas{width:min(100%,720px);height:auto;display:block;aspect-ratio:1;margin:auto;background:#000;cursor:grab;touch-action:none}
@@ -36,6 +36,17 @@
       <input id="seed" type="number" min="1" max="999999" value="1">
       <button id="next" type="button" aria-label="Next seed">→</button>
       <button id="play" type="button">Pause</button>
+    </div>
+    <div class="controls">
+      <label for="print-size">Print size</label>
+      <select id="print-size">
+        <option value="4">4 × 4 in</option>
+        <option value="9" selected>9 × 9 in</option>
+        <option value="14">14 × 14 in</option>
+        <option value="19">19 × 19 in</option>
+      </select>
+      <button id="export-still" type="button">Export still · 300 PPI</button>
+      <span id="export-status" role="status"></span>
     </div>
     <p id="turn-help">Drag to turn the bust. With the image focused, the arrow keys turn it too.</p>
     <canvas id="bust" width="760" height="760" tabindex="0" role="img" aria-label="Particles moving through a rotating three-dimensional bust" aria-describedby="turn-help"></canvas>
@@ -366,6 +377,90 @@ canvas.addEventListener('keydown', event => {
   yaw += event.key === 'ArrowRight' ? 0.18 : -0.18;
   paint();
 });
+// PNG stores resolution as an integer number of pixels per metre.
+function pngResolutionChunk(ppi) {
+  const bytes = new Uint8Array(21);
+  const view = new DataView(bytes.buffer);
+  const density = Math.round(ppi / 0.0254);
+  view.setUint32(0, 9);
+  view.setUint32(4, 0x70485973); // pHYs
+  view.setUint32(8, density);
+  view.setUint32(12, density);
+  bytes[16] = 1; // Metre
+
+  let crc = 0xffffffff;
+  for (let index = 4; index < 17; index++) {
+    crc ^= bytes[index];
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+  }
+  view.setUint32(17, ~crc);
+  return bytes;
+}
+
+async function withPrintResolution(png, ppi) {
+  const header = new DataView(await png.slice(0, 16).arrayBuffer());
+  if (header.byteLength !== 16 || header.getUint32(0) !== 0x89504e47 ||
+      header.getUint32(4) !== 0x0d0a1a0a || header.getUint32(8) !== 13 ||
+      header.getUint32(12) !== 0x49484452) {
+    throw new Error('Invalid PNG header.');
+  }
+
+  // Insert after IHDR and omit any density metadata that the browser wrote.
+  const parts = [png.slice(0, 33), pngResolutionChunk(ppi)];
+  let keepFrom = 33;
+  for (let offset = 33; offset + 8 <= png.size;) {
+    const chunk = new DataView(await png.slice(offset, offset + 8).arrayBuffer());
+    const next = offset + 12 + chunk.getUint32(0);
+    if (next > png.size) throw new Error('Incomplete PNG chunk.');
+    const type = chunk.getUint32(4);
+    if (type === 0x49444154) break; // IDAT
+    if (type === 0x70485973) {
+      parts.push(png.slice(keepFrom, offset));
+      keepFrom = next;
+    }
+    offset = next;
+  }
+  parts.push(png.slice(keepFrom));
+  return new Blob(parts, { type: 'image/png' });
+}
+
+const printSize = document.getElementById('print-size');
+const exportStill = document.getElementById('export-still');
+const exportStatus = document.getElementById('export-status');
+
+exportStill.addEventListener('click', async () => {
+  const inches = Number(printSize.value);
+  const pixels = inches * 300;
+  const frameSeed = seed.value;
+  const output = document.createElement('canvas');
+  exportStill.disabled = true;
+  exportStatus.textContent = 'Rendering still…';
+
+  try {
+    output.width = output.height = pixels;
+    const outputContext = output.getContext('2d');
+    if (!outputContext) throw new Error('Could not create an export canvas.');
+    drawBust(outputContext, pixels, groups, yaw, time);
+    const png = await new Promise(resolve => output.toBlob(resolve, 'image/png'));
+    if (!png) throw new Error('Could not encode PNG.');
+    const ready = await withPrintResolution(png, 300);
+    const url = URL.createObjectURL(ready);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'chhaya-3d-seed-' + frameSeed + '-' + inches + 'in-300ppi.png';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    exportStatus.textContent = 'Saved ' + pixels + ' × ' + pixels + ' pixels at 300 PPI.';
+  } catch {
+    exportStatus.textContent = 'The still could not be exported. Try a smaller print size.';
+  } finally {
+    output.width = output.height = 0;
+    exportStill.disabled = false;
+  }
+});
+
 loadSeed();
 syncPlayback();
   </script>
