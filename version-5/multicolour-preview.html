@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chhaya · Multicolour preview</title>
+  <title>Chhaya · Colour variation preview</title>
   <style>
     :root { color-scheme: dark; font-family: ui-monospace, Consolas, monospace; background: #111; color: #eeeae0; }
     * { box-sizing: border-box; }
@@ -11,33 +11,55 @@
     header { display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
     h1 { font: 600 clamp(25px, 4vw, 38px) Arial, sans-serif; margin: 0; }
     a { color: inherit; }
-    main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     figure { margin: 0; }
     canvas { display: block; width: 100%; height: auto; background: #000; }
     figcaption { border-top: 1px solid #444; padding: 12px 0; font-size: 14px; }
-    @media (max-width: 720px) { main { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 400px) { main { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <header>
-    <h1>Chhaya · Multicolour preview</h1>
+    <h1>Chhaya · Colour variation preview</h1>
     <a href="./">Back to version 5</a>
   </header>
   <main>
     <figure>
-      <canvas id="current" width="1200" height="1200" role="img" aria-label="Seed 1 with violet, coral and gold lines on black"></canvas>
-      <figcaption>Seed 1 · Current Wonder palette</figcaption>
+      <canvas id="seed-1" width="1200" height="1200" role="img" aria-label="Seed 1, one colour on black"></canvas>
+      <figcaption>Seed 1 · One colour</figcaption>
     </figure>
     <figure>
-      <canvas id="experiment" width="1200" height="1200" role="img" aria-label="Seed 1 with violet, teal, rose and gold lines on black"></canvas>
-      <figcaption>Seed 1 · Multicolour</figcaption>
+      <canvas id="seed-4" width="1200" height="1200" role="img" aria-label="Seed 4, two colours on black"></canvas>
+      <figcaption>Seed 4 · Two colours</figcaption>
     </figure>
     <figure>
-      <canvas id="variation" width="1200" height="1200" role="img" aria-label="Seed 8 with violet, teal, rose and gold lines on black"></canvas>
-      <figcaption>Seed 8 · Multicolour</figcaption>
+      <canvas id="seed-8" width="1200" height="1200" role="img" aria-label="Seed 8, three colours on black"></canvas>
+      <figcaption>Seed 8 · Three colours</figcaption>
+    </figure>
+    <figure>
+      <canvas id="seed-11" width="1200" height="1200" role="img" aria-label="Seed 11, multicolour on black"></canvas>
+      <figcaption>Seed 11 · Multicolour</figcaption>
+    </figure>
+    <figure>
+      <canvas id="seed-13" width="1200" height="1200" role="img" aria-label="Seed 13, one colour on black"></canvas>
+      <figcaption>Seed 13 · One colour</figcaption>
+    </figure>
+    <figure>
+      <canvas id="seed-16" width="1200" height="1200" role="img" aria-label="Seed 16, two colours on black"></canvas>
+      <figcaption>Seed 16 · Two colours</figcaption>
+    </figure>
+    <figure>
+      <canvas id="seed-14" width="1200" height="1200" role="img" aria-label="Seed 14, three colours on black"></canvas>
+      <figcaption>Seed 14 · Three colours</figcaption>
+    </figure>
+    <figure>
+      <canvas id="seed-12" width="1200" height="1200" role="img" aria-label="Seed 12, multicolour on black"></canvas>
+      <figcaption>Seed 12 · Multicolour</figcaption>
     </figure>
   </main>
   <script>
+
 
 const attractorSystems = [
   [-2.0, -2.0, -1.2, 2.0],
@@ -101,63 +123,41 @@ function makeOrbit(seedNumber, count) {
   return points;
 }
 
-// The names describe the colour studies. The seed chooses which study to use.
-const emotionPalettes = {
-  Wonder: [[0, 0, 0], [31, 19, 93], [113, 55, 210], [239, 99, 151], [255, 225, 151]],
-  Calm: [[0, 0, 0], [24, 40, 97], [38, 112, 189], [49, 203, 191], [209, 255, 214]],
-  Anger: [[0, 0, 0], [64, 13, 46], [179, 39, 75], [250, 115, 65], [255, 222, 149]],
-  Joy: [[0, 0, 0], [77, 28, 12], [190, 82, 23], [249, 184, 48], [255, 247, 171]],
-  Grief: [[0, 0, 0], [20, 27, 52], [55, 76, 128], [115, 145, 195], [210, 225, 245]],
-  Tenderness: [[0, 0, 0], [62, 27, 54], [140, 62, 108], [228, 124, 153], [255, 216, 197]],
-  Unease: [[0, 0, 0], [31, 50, 20], [79, 111, 33], [167, 192, 52], [238, 232, 174]],
-  Longing: [[0, 0, 0], [40, 23, 82], [90, 73, 163], [165, 127, 217], [250, 206, 229]],
-  Relief: [[0, 0, 0], [14, 47, 40], [30, 124, 79], [95, 196, 126], [234, 244, 174]],
-};
-const emotions = Object.keys(emotionPalettes);
-
-function emotionForSeed(seedNumber) {
-  return emotions[((seedNumber - 1) * 5) % emotions.length];
-}
-
-function coloursForSeed(seedNumber) {
-  const stops = emotionPalettes[emotionForSeed(seedNumber)];
-  const hash = Math.imul(seedNumber ^ 1, 0x45d9f3b) >>> 0;
-  const amount = (hash >>> 24) / 255 * 0.16;
-  const offset = hash & 1 ? 1 : 2;
-  // Vary the hue slightly within each emotion, without shifting black.
-  return colourRamp(stops.map(stop => stop.map((value, channel) =>
-    value + (stop[(channel + offset) % 3] - value) * amount)));
-}
-
-function colourRamp(stops) {
-  return Array.from({ length: 256 }, (_, index) => {
-    const position = index * (stops.length - 1) / 255;
-    const segment = Math.min(stops.length - 2, Math.floor(position));
-    const weight = position - segment;
-    return stops[segment].map((value, channel) =>
-      Math.round(value + (stops[segment + 1][channel] - value) * weight));
-  });
-}
-
-const multicolourStops = [
+const rainbow = [
   [252, 113, 176], [250, 178, 83], [155, 222, 113],
   [62, 211, 216], [90, 134, 254], [178, 100, 244],
 ];
 
-function multicolourAt(x, y, intensity) {
-  const strength = intensity / 255;
-  const hue = x + 0.65 * y + 0.15 * Math.sin(7 * x - 5 * y) + 0.22 * strength;
-  const index = (hue - Math.floor(hue)) * multicolourStops.length;
+const studies = [
+  { seed: 1, colours: [[91, 206, 234]] },
+  { seed: 4, colours: [[106, 122, 255], [253, 136, 151]] },
+  { seed: 8, colours: [[70, 210, 196], [186, 118, 252], [255, 194, 88]] },
+  { seed: 11, colours: rainbow },
+  { seed: 13, colours: [[194, 133, 249]] },
+  { seed: 16, colours: [[59, 204, 185], [253, 181, 83]] },
+  { seed: 14, colours: [[245, 124, 139], [136, 103, 236], [174, 242, 204]] },
+  { seed: 12, colours: rainbow },
+];
+
+function studyColour(x, y, strength, colours) {
+  const brightness = Math.pow(strength, 0.91);
+  if (colours.length === 1) return colours[0].map(channel => Math.round(channel * brightness));
+
+  const phase = 0.78 * x + 0.48 * y +
+    0.15 * Math.sin(7 * x - 5 * y) + 0.15 * strength - 0.14;
+  const looping = colours.length > 3;
+  const index = looping
+    ? (phase - Math.floor(phase)) * colours.length
+    : Math.max(0, Math.min(1, phase)) * (colours.length - 1);
   const stop = Math.floor(index);
   const mix = index - stop;
-  const left = multicolourStops[stop];
-  const right = multicolourStops[(stop + 1) % multicolourStops.length];
-  const brightness = Math.pow(strength, 0.91);
-  return left.map((value, channel) => Math.min(255, Math.round(brightness *
-    (value + (right[channel] - value) * mix + 55 * strength * strength))));
+  const left = colours[stop];
+  const right = colours[looping ? (stop + 1) % colours.length : Math.min(stop + 1, colours.length - 1)];
+  return left.map((channel, i) => Math.min(255,
+    Math.round(brightness * (channel + (right[i] - channel) * mix + 35 * strength * strength))));
 }
 
-function renderColour(context, size, seedNumber, count, multicolour = false) {
+function renderColour(context, size, seedNumber, count, colours) {
   const points = makeOrbit(seedNumber, count);
   let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
   // Frame each seed using the same part of its orbit at every sample setting.
@@ -187,7 +187,6 @@ function renderColour(context, size, seedNumber, count, multicolour = false) {
   }
 
   const image = context.createImageData(size, size);
-  const ramp = coloursForSeed(seedNumber);
   // Keep the black background opaque. Only points in the orbit receive colour.
   for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
   for (let y = 1; y < size - 1; y++) {
@@ -203,10 +202,9 @@ function renderColour(context, size, seedNumber, count, multicolour = false) {
       const tooth = ((hash ^ (hash >>> 16)) >>> 24) / 255;
       const pressure = 0.75 + tooth * 0.5;
       const graphite = 188 * (1 - Math.exp(-Math.max(0, deposit - 0.09) * 0.82));
-      const intensity = Math.min(255, Math.round(255 * graphite * pressure / 210));
-      const [red, green, blue] = multicolour
-        ? multicolourAt(x / size, y / size, intensity)
-        : ramp[intensity];
+      const strength = Math.min(1, graphite * pressure / 210);
+      if (strength === 0) continue;
+      const [red, green, blue] = studyColour(x / size, y / size, strength, colours);
       const pixel = p * 4;
       image.data[pixel] = red;
       image.data[pixel + 1] = green;
@@ -217,9 +215,9 @@ function renderColour(context, size, seedNumber, count, multicolour = false) {
 }
 
 
-for (const [id, seed, multicolour] of [["current", 1, false], ["experiment", 1, true], ["variation", 8, true]]) {
-  const canvas = document.getElementById(id);
-  renderColour(canvas.getContext("2d"), canvas.width, seed, 500000, multicolour);
+for (const {seed, colours} of studies) {
+  const canvas = document.getElementById("seed-" + seed);
+  renderColour(canvas.getContext("2d"), canvas.width, seed, 500000, colours);
 }
   </script>
 </body>
