@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chhaya · Version 5</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111110'/%3E%3Crect x='3' y='3' width='14' height='26' fill='%23f7f4ea'/%3E%3Crect x='19' y='3' width='10' height='12' fill='%23db261f'/%3E%3Crect x='19' y='17' width='10' height='12' fill='%23f7f4ea'/%3E%3C/svg%3E"><style>
+:root{color-scheme:dark;font-family:ui-monospace,Consolas,monospace;background:#141413;color:#eeeae0}*{box-sizing:border-box}body{margin:0}header{padding:22px 28px;border-bottom:3px solid #e7e3d8;display:flex;align-items:center;justify-content:space-between}h1{font-family:Arial,sans-serif;font-size:26px;margin:0 0 5px}header p{margin:0;color:#aaa69c}a{color:#eeeae0}main{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 88px)}aside{padding:28px;border-right:1px solid #3c3b38}label{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:25px 0 12px}select,input,button{font:inherit}select,input[type=number]{width:100%;padding:12px;background:#20201e;border:1px solid #777;color:#eee}input[type=range]{width:100%;accent-color:#c73a31}#seed-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#seed{grid-column:1/-1;grid-row:1;width:100%;min-width:0}#seed-row button{grid-row:2}button,.button{background:#eeeae0;color:#161615;border:1px solid #eeeae0;padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-block}button:hover{background:white}.hint{font-family:Arial,sans-serif;color:#a6a29a;line-height:1.5;font-size:14px}section{background:#1c1c1b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;gap:16px}canvas{display:block;width:min(100%,680px);height:auto;background:white;box-shadow:0 4px 24px #0003}.bar{width:min(100%,680px);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:#aaa;font-size:12px}footer{padding:16px 28px;border-top:1px solid #3c3b38;color:#999;font-size:12px}@media(max-width:760px){main{display:flex;flex-direction:column}aside{border-right:0;border-bottom:1px solid #3c3b38}section{padding:18px}}.brand{display:flex;gap:16px;align-items:center}.mark{width:32px;height:32px;border:3px solid #eeeae0;display:block;position:relative}.mark:after{content:'';position:absolute;right:0;top:0;width:8px;height:12px;background:#c73a31}.tabs{display:flex;gap:6px}.tabs button{background:transparent;color:#eeeae0;border:1px solid #eeeae0;border-radius:3px;text-transform:uppercase;letter-spacing:.06em}.tabs button[aria-selected=true]{background:#eeeae0;color:#141413}main{grid-template-columns: minmax(280px,24%) minmax(0,1fr)}aside{background:#141413;padding:30px 28px}aside label{color:#aaa69c}aside .hint{padding-bottom:16px;border-bottom:1px solid #383735}#reset{width:100%;background:transparent;color:#aaa69c;border-color:#555;text-transform:uppercase}.bar{width:100%;max-width:none;border-top:3px solid #eeeae0;padding:16px 0 0;margin-top:10px}#about-panel,#sheet-panel{display:none;padding:40px;max-width:1000px;margin:auto;font-family:Arial,sans-serif;line-height:1.6}#about-panel h2,#sheet-panel h2{font-size:28px}.sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}.sheet-grid button{padding:8px;background:#fff;color:#222}.sheet-grid img{display:block;width:100%;height:auto}.sheet-grid span{display:block;padding:5px} @media(max-width:760px){.brand h1{font-size:21px}.tabs button{padding:9px 8px;font-size:11px}header{padding:16px;gap:8px;flex-wrap:wrap}}
+main[hidden]{display:none}
+canvas{background:#000}.sheet-grid button{background:#000;color:#eeeae0;border-color:#555}
+</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Chhaya</h1><p>Between the order and chaos</p></div></div><nav class="tabs" aria-label="Artwork views"><button id="tab-press" aria-selected="true">Press</button><button id="tab-sheet" aria-selected="false">Sheet</button><button id="tab-about" aria-selected="false">About</button></nav></header><main><aside><p class="hint">Choose a seed for a different shape and a palette for its colours.</p><label for="palette">Palette</label><select id="palette"><option value="violet">Violet, coral and gold</option><option value="tide">Indigo, teal and mint</option><option value="ember">Crimson, orange and amber</option></select><label for="amount">Number of marks: <span id="amountValue">500000</span></label><input type="range" id="amount" min="100000" max="1000000" step="50000" value="500000"><label for="seed">Seed</label><div id="seed-row"><button id="seed-prev" aria-label="Previous seed">←</button><input id="seed" type="number" value="1" min="1" max="999999"><button id="seed-next" aria-label="Next seed">→</button><button id="seed-random" aria-label="Random seed">⚄</button></div><p class="hint">More marks brighten the areas where paths cross.</p><button id="reset">Reset</button></aside><section><canvas id="art" width="1200" height="1200" role="img" aria-label="Fine coloured attractor paths overlapping on a black background"></canvas><div class="bar"><span id="status">Drawing…</span><div><button id="download-svg">Download SVG</button> <button id="download">Download PNG</button> <button id="copy">Copy link</button></div></div></section></main><article id="sheet-panel"><h2>Sheet</h2><p>Choose a shape to open its seed in the Press.</p><div class="sheet-grid" id="sheet-grid"></div></article><article id="about-panel"><h2>Chhaya</h2><p>Between the order and chaos</p><p>Chhaya explores the difference between the calm face we show to others and the many thoughts and feelings we experience within.</p><p>A Peter de Jong attractor builds each drawing one point at a time. Faint colours show the quieter paths. Brighter colours emerge where paths gather.</p><p><a href="https://github.com/navyabanthia-pixel/computationallyyours-navya/blob/main/versions.md">All artwork versions</a></p></article><footer>Chhaya · An experiment in order, chaos and fitting in</footer><script>
+const attractorSystems = [
+  [-2.0, -2.0, -1.2, 2.0],
+  [1.4, -2.3, 2.4, -2.1],
+  [-2.24, 0.43, -0.65, -2.43],
+];
+
+function selectAttractor(seedNumber) {
+  let state = (seedNumber ^ 0x9e3779b9) >>> 0;
+  function random() {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  }
+
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const original = seedNumber === 1 && attempt === 0;
+    const base = attractorSystems[original ? 1 : Math.floor(random() * attractorSystems.length)];
+    const spread = original ? 0 : 0.48;
+    const coefficients = base.map(value => value + (random() - 0.5) * 2 * spread);
+    const startX = (random() - 0.5) * 0.2;
+    const startY = (random() - 0.5) * 0.2;
+    const [a, b, c, d] = coefficients;
+    const occupied = new Set();
+    let x = startX;
+    let y = startY;
+    let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+    for (let i = 0; i < 60000; i++) {
+      const nextX = Math.sin(a * y) - Math.cos(b * x);
+      y = Math.sin(c * x) - Math.cos(d * y);
+      x = nextX;
+      if (i >= 40000) {
+        occupied.add((Math.round(y * 40) + 80) * 161 + Math.round(x * 40) + 80);
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        bottom = Math.min(bottom, y);
+        top = Math.max(top, y);
+      }
+    }
+    const width = right - left;
+    const height = top - bottom;
+    if (occupied.size > 5000 && Math.min(width, height) > 0.35 * Math.max(width, height)) {
+      return { coefficients, startX, startY };
+    }
+  }
+  return { coefficients: attractorSystems[1], startX: 0.1, startY: 0.1 };
+}
+
+function makeOrbit(seedNumber, count) {
+  const { coefficients: [a, b, c, d], startX, startY } = selectAttractor(seedNumber);
+  const points = new Float32Array(count * 2);
+  let x = startX, y = startY;
+  for (let i = -1000; i < count; i++) {
+    const nextX = Math.sin(a * y) - Math.cos(b * x);
+    y = Math.sin(c * x) - Math.cos(d * y);
+    x = nextX;
+    if (i >= 0) {
+      points[i * 2] = x;
+      points[i * 2 + 1] = y;
+    }
+  }
+  return points;
+}
+
+const palettes = {
+  violet: [[0, 0, 0], [31, 19, 93], [113, 55, 210], [239, 99, 151], [255, 225, 151]],
+  tide: [[0, 0, 0], [24, 40, 97], [38, 112, 189], [49, 203, 191], [209, 255, 214]],
+  ember: [[0, 0, 0], [64, 13, 46], [179, 39, 75], [250, 115, 65], [255, 222, 149]],
+};
+const defaultPalette = 'violet';
+
+function colourRamp(stops) {
+  return Array.from({ length: 256 }, (_, index) => {
+    const position = index * (stops.length - 1) / 255;
+    const segment = Math.min(stops.length - 2, Math.floor(position));
+    const weight = position - segment;
+    return stops[segment].map((value, channel) =>
+      Math.round(value + (stops[segment + 1][channel] - value) * weight));
+  });
+}
+
+const ramps = Object.fromEntries(Object.entries(palettes).map(([name, stops]) => [name, colourRamp(stops)]));
+
+function renderColour(context, size, seedNumber, count, paletteName) {
+  const points = makeOrbit(seedNumber, count);
+  let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+  // Frame each seed using the same part of its orbit at every sample setting.
+  for (let i = 0; i < 200000; i += 2) {
+    left = Math.min(left, points[i]);
+    right = Math.max(right, points[i]);
+    bottom = Math.min(bottom, points[i + 1]);
+    top = Math.max(top, points[i + 1]);
+  }
+  const scale = size * (1010 / 1200) / Math.max(right - left, top - bottom);
+  const centerX = (left + right) / 2;
+  const centerY = (bottom + top) / 2;
+  const density = new Float32Array(size * size);
+  for (let i = 0; i < points.length; i += 2) {
+    const x = size / 2 + (points[i] - centerX) * scale;
+    const y = size / 2 - (points[i + 1] - centerY) * scale;
+    const col = Math.floor(x);
+    const row = Math.floor(y);
+    if (col < 1 || col >= size - 2 || row < 1 || row >= size - 2) continue;
+    const dx = x - col;
+    const dy = y - row;
+    const pixel = row * size + col;
+    density[pixel] += (1 - dx) * (1 - dy);
+    density[pixel + 1] += dx * (1 - dy);
+    density[pixel + size] += (1 - dx) * dy;
+    density[pixel + size + 1] += dx * dy;
+  }
+
+  const image = context.createImageData(size, size);
+  const ramp = ramps[paletteName];
+  // Keep the black background opaque. Only points in the orbit receive colour.
+  for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
+  for (let y = 1; y < size - 1; y++) {
+    for (let x = 1; x < size - 1; x++) {
+      const p = y * size + x;
+      const axis = density[p - 1] + density[p + 1] + density[p - size] + density[p + size];
+      const diagonal = density[p - size - 1] + density[p - size + 1] +
+        density[p + size - 1] + density[p + size + 1];
+      const deposit = density[p] * 0.39 + axis * 0.105 + diagonal * 0.0475;
+      if (deposit === 0) continue;
+
+      const hash = Math.imul((p ^ 0x9e3779b9) ^ (p >>> 11), 0x85ebca6b);
+      const tooth = ((hash ^ (hash >>> 16)) >>> 24) / 255;
+      const pressure = 0.75 + tooth * 0.5;
+      const graphite = 188 * (1 - Math.exp(-Math.max(0, deposit - 0.09) * 0.82));
+      const intensity = Math.min(255, Math.round(255 * graphite * pressure / 210));
+      const [red, green, blue] = ramp[intensity];
+      const pixel = p * 4;
+      image.data[pixel] = red;
+      image.data[pixel + 1] = green;
+      image.data[pixel + 2] = blue;
+    }
+  }
+  context.putImageData(image, 0, 0);
+}
+
+const canvas = document.getElementById('art');
+const context = canvas.getContext('2d');
+const palette = document.getElementById('palette');
+const amount = document.getElementById('amount');
+const amountValue = document.getElementById('amountValue');
+const seed = document.getElementById('seed');
+const status = document.getElementById('status');
+const defaultAmount = 500000;
+const sheetSeeds = [1, 4, 8, 11, 15, 16];
+const maxSeed = 999999;
+
+function currentSeed() {
+  return Math.max(1, Math.min(maxSeed, Math.trunc(Number(seed.value)) || 1));
+}
+
+let timer;
+let lastRender = '';
+function draw() {
+  clearTimeout(timer);
+  const seedNumber = currentSeed();
+  const count = Number(amount.value);
+  const renderKey = seedNumber + ':' + count + ':' + palette.value;
+  if (lastRender !== renderKey) {
+    renderColour(context, canvas.width, seedNumber, count, palette.value);
+    lastRender = renderKey;
+  }
+  amountValue.textContent = count.toLocaleString();
+  status.textContent = 'Seed ' + seedNumber + ' · ' + count.toLocaleString() + ' marks';
+}
+
+function scheduleDraw() {
+  clearTimeout(timer);
+  timer = setTimeout(draw, 80);
+}
+
+function setSeed(value) {
+  seed.value = String(Math.max(1, Math.min(maxSeed, value)));
+  draw();
+}
+
+const params = new URLSearchParams(location.search);
+if (params.has('seed')) {
+  seed.value = params.get('seed');
+  seed.value = String(currentSeed());
+}
+if (params.has('marks')) {
+  amount.value = Math.max(100000, Math.min(1000000, Number(params.get('marks')) || defaultAmount));
+}
+
+const requestedPalette = params.get('palette');
+if (Object.hasOwn(palettes, requestedPalette)) palette.value = requestedPalette;
+palette.addEventListener('change', draw);
+amount.addEventListener('input', scheduleDraw);
+seed.addEventListener('input', scheduleDraw);
+seed.addEventListener('change', () => setSeed(currentSeed()));
+document.getElementById('seed-prev').onclick = () => setSeed(currentSeed() - 1);
+document.getElementById('seed-next').onclick = () => setSeed(currentSeed() + 1);
+document.getElementById('seed-random').onclick = () => {
+  const previous = currentSeed();
+  let next = 1 + Math.floor(Math.random() * (maxSeed - 1));
+  if (next >= previous) next++;
+  setSeed(next);
+};
+document.getElementById('reset').onclick = () => {
+  palette.value = defaultPalette;
+  amount.value = defaultAmount;
+  setSeed(1);
+};
+
+function showTab(which) {
+  document.querySelector('main').hidden = which !== 'press';
+  document.getElementById('sheet-panel').style.display = which === 'sheet' ? 'block' : 'none';
+  document.getElementById('about-panel').style.display = which === 'about' ? 'block' : 'none';
+  for (const tab of ['press', 'sheet', 'about']) {
+    document.getElementById('tab-' + tab).setAttribute('aria-selected', String(tab === which));
+  }
+}
+
+document.getElementById('tab-press').onclick = () => showTab('press');
+document.getElementById('tab-about').onclick = () => showTab('about');
+let sheetKey;
+document.getElementById('tab-sheet').onclick = () => {
+  showTab('sheet');
+  const count = Number(amount.value);
+  const key = count + ':' + palette.value;
+  if (sheetKey === key) return;
+  const grid = document.getElementById('sheet-grid');
+  const preview = document.createElement('canvas');
+  preview.width = preview.height = canvas.width;
+  const previewContext = preview.getContext('2d');
+  grid.replaceChildren();
+
+  for (const sheetSeed of sheetSeeds) {
+    renderColour(previewContext, preview.width, sheetSeed, count, palette.value);
+    const button = document.createElement('button');
+    const image = document.createElement('img');
+    const label = document.createElement('span');
+    image.src = preview.toDataURL('image/png');
+    image.alt = '';
+    label.textContent = 'Seed ' + sheetSeed;
+    button.append(image, label);
+    button.onclick = () => {
+      setSeed(sheetSeed);
+      showTab('press');
+    };
+    grid.appendChild(button);
+  }
+  sheetKey = key;
+};
+
+document.getElementById('copy').onclick = async function () {
+  const url = new URL(location.href);
+  url.searchParams.set('seed', currentSeed());
+  url.searchParams.set('marks', amount.value);
+  url.searchParams.set('palette', palette.value);
+  try {
+    await navigator.clipboard.writeText(url.href);
+    this.textContent = 'Copied';
+  } catch {
+    this.textContent = 'Copy unavailable';
+  }
+  setTimeout(() => { this.textContent = 'Copy link'; }, 1500);
+};
+
+function download(href, extension) {
+  const link = document.createElement('a');
+  link.download = 'chhaya-version-5-seed-' + currentSeed() + '-' + palette.value + '.' + extension;
+  link.href = href;
+  link.click();
+}
+
+document.getElementById('download').onclick = () => {
+  draw();
+  download(canvas.toDataURL('image/png'), 'png');
+};
+
+document.getElementById('download-svg').onclick = () => {
+  draw();
+  const size = canvas.width;
+  const pixels = context.getImageData(0, 0, size, size).data;
+  const groups = new Map();
+  function colourAt(x, y) {
+    const pixel = (y * size + x) * 4;
+    return (pixels[pixel] << 16) | (pixels[pixel + 1] << 8) | pixels[pixel + 2];
+  }
+  for (let y = 0; y < size; y++) {
+    let x = 0;
+    while (x < size) {
+      const colour = colourAt(x, y);
+      const start = x++;
+      if (colour === 0) continue;
+      while (x < size && colourAt(x, y) === colour) x++;
+      const width = x - start;
+      if (!groups.has(colour)) groups.set(colour, []);
+      groups.get(colour).push('M' + start + ' ' + y + 'h' + width + 'v1h-' + width + 'z');
+    }
+  }
+  const parts = [
+    '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size +
+      '" viewBox="0 0 ' + size + ' ' + size + '"><rect width="100%" height="100%" fill="black"/>',
+  ];
+  for (const [colour, runs] of groups) {
+    const hex = colour.toString(16).padStart(6, '0');
+    parts.push('<path fill="#' + hex + '" d="' + runs.join('') + '"/>');
+  }
+  parts.push('</svg>');
+  const url = URL.createObjectURL(new Blob(parts, { type: 'image/svg+xml' }));
+  download(url, 'svg');
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+draw();
+</script></body></html>
