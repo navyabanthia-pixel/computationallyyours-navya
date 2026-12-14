@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chhaya · Multicolour preview</title>
+  <style>
+    :root { color-scheme: dark; font-family: ui-monospace, Consolas, monospace; background: #111; color: #eeeae0; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 1440px; padding: clamp(16px, 4vw, 48px); }
+    header { display: flex; gap: 16px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+    h1 { font: 600 clamp(25px, 4vw, 38px) Arial, sans-serif; margin: 0; }
+    a { color: inherit; }
+    main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    figure { margin: 0; }
+    canvas { display: block; width: 100%; height: auto; background: #000; }
+    figcaption { border-top: 1px solid #444; padding: 12px 0; font-size: 14px; }
+    @media (max-width: 720px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Chhaya · Multicolour preview</h1>
+    <a href="./">Back to version 5</a>
+  </header>
+  <main>
+    <figure>
+      <canvas id="current" width="1200" height="1200" role="img" aria-label="Seed 1 with violet, coral and gold lines on black"></canvas>
+      <figcaption>Seed 1 · Current Wonder palette</figcaption>
+    </figure>
+    <figure>
+      <canvas id="experiment" width="1200" height="1200" role="img" aria-label="Seed 1 with violet, teal, rose and gold lines on black"></canvas>
+      <figcaption>Seed 1 · Multicolour</figcaption>
+    </figure>
+    <figure>
+      <canvas id="variation" width="1200" height="1200" role="img" aria-label="Seed 8 with violet, teal, rose and gold lines on black"></canvas>
+      <figcaption>Seed 8 · Multicolour</figcaption>
+    </figure>
+  </main>
+  <script>
+
+const attractorSystems = [
+  [-2.0, -2.0, -1.2, 2.0],
+  [1.4, -2.3, 2.4, -2.1],
+  [-2.24, 0.43, -0.65, -2.43],
+];
+
+function selectAttractor(seedNumber) {
+  let state = (seedNumber ^ 0x9e3779b9) >>> 0;
+  function random() {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  }
+
+  for (let attempt = 0; attempt < 30; attempt++) {
+    const original = seedNumber === 1 && attempt === 0;
+    const base = attractorSystems[original ? 1 : Math.floor(random() * attractorSystems.length)];
+    const spread = original ? 0 : 0.48;
+    const coefficients = base.map(value => value + (random() - 0.5) * 2 * spread);
+    const startX = (random() - 0.5) * 0.2;
+    const startY = (random() - 0.5) * 0.2;
+    const [a, b, c, d] = coefficients;
+    const occupied = new Set();
+    let x = startX;
+    let y = startY;
+    let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+    for (let i = 0; i < 60000; i++) {
+      const nextX = Math.sin(a * y) - Math.cos(b * x);
+      y = Math.sin(c * x) - Math.cos(d * y);
+      x = nextX;
+      if (i >= 40000) {
+        occupied.add((Math.round(y * 40) + 80) * 161 + Math.round(x * 40) + 80);
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+        bottom = Math.min(bottom, y);
+        top = Math.max(top, y);
+      }
+    }
+    const width = right - left;
+    const height = top - bottom;
+    if (occupied.size > 5000 && Math.min(width, height) > 0.35 * Math.max(width, height)) {
+      return { coefficients, startX, startY };
+    }
+  }
+  return { coefficients: attractorSystems[1], startX: 0.1, startY: 0.1 };
+}
+
+function makeOrbit(seedNumber, count) {
+  const { coefficients: [a, b, c, d], startX, startY } = selectAttractor(seedNumber);
+  const points = new Float32Array(count * 2);
+  let x = startX, y = startY;
+  for (let i = -1000; i < count; i++) {
+    const nextX = Math.sin(a * y) - Math.cos(b * x);
+    y = Math.sin(c * x) - Math.cos(d * y);
+    x = nextX;
+    if (i >= 0) {
+      points[i * 2] = x;
+      points[i * 2 + 1] = y;
+    }
+  }
+  return points;
+}
+
+// The names describe the colour studies. The seed chooses which study to use.
+const emotionPalettes = {
+  Wonder: [[0, 0, 0], [31, 19, 93], [113, 55, 210], [239, 99, 151], [255, 225, 151]],
+  Calm: [[0, 0, 0], [24, 40, 97], [38, 112, 189], [49, 203, 191], [209, 255, 214]],
+  Anger: [[0, 0, 0], [64, 13, 46], [179, 39, 75], [250, 115, 65], [255, 222, 149]],
+  Joy: [[0, 0, 0], [77, 28, 12], [190, 82, 23], [249, 184, 48], [255, 247, 171]],
+  Grief: [[0, 0, 0], [20, 27, 52], [55, 76, 128], [115, 145, 195], [210, 225, 245]],
+  Tenderness: [[0, 0, 0], [62, 27, 54], [140, 62, 108], [228, 124, 153], [255, 216, 197]],
+  Unease: [[0, 0, 0], [31, 50, 20], [79, 111, 33], [167, 192, 52], [238, 232, 174]],
+  Longing: [[0, 0, 0], [40, 23, 82], [90, 73, 163], [165, 127, 217], [250, 206, 229]],
+  Relief: [[0, 0, 0], [14, 47, 40], [30, 124, 79], [95, 196, 126], [234, 244, 174]],
+};
+const emotions = Object.keys(emotionPalettes);
+
+function emotionForSeed(seedNumber) {
+  return emotions[((seedNumber - 1) * 5) % emotions.length];
+}
+
+function coloursForSeed(seedNumber) {
+  const stops = emotionPalettes[emotionForSeed(seedNumber)];
+  const hash = Math.imul(seedNumber ^ 1, 0x45d9f3b) >>> 0;
+  const amount = (hash >>> 24) / 255 * 0.16;
+  const offset = hash & 1 ? 1 : 2;
+  // Vary the hue slightly within each emotion, without shifting black.
+  return colourRamp(stops.map(stop => stop.map((value, channel) =>
+    value + (stop[(channel + offset) % 3] - value) * amount)));
+}
+
+function colourRamp(stops) {
+  return Array.from({ length: 256 }, (_, index) => {
+    const position = index * (stops.length - 1) / 255;
+    const segment = Math.min(stops.length - 2, Math.floor(position));
+    const weight = position - segment;
+    return stops[segment].map((value, channel) =>
+      Math.round(value + (stops[segment + 1][channel] - value) * weight));
+  });
+}
+
+const multicolourStops = [
+  [252, 113, 176], [250, 178, 83], [155, 222, 113],
+  [62, 211, 216], [90, 134, 254], [178, 100, 244],
+];
+
+function multicolourAt(x, y, intensity) {
+  const strength = intensity / 255;
+  const hue = x + 0.65 * y + 0.15 * Math.sin(7 * x - 5 * y) + 0.22 * strength;
+  const index = (hue - Math.floor(hue)) * multicolourStops.length;
+  const stop = Math.floor(index);
+  const mix = index - stop;
+  const left = multicolourStops[stop];
+  const right = multicolourStops[(stop + 1) % multicolourStops.length];
+  const brightness = Math.pow(strength, 0.91);
+  return left.map((value, channel) => Math.min(255, Math.round(brightness *
+    (value + (right[channel] - value) * mix + 55 * strength * strength))));
+}
+
+function renderColour(context, size, seedNumber, count, multicolour = false) {
+  const points = makeOrbit(seedNumber, count);
+  let left = Infinity, right = -Infinity, bottom = Infinity, top = -Infinity;
+  // Frame each seed using the same part of its orbit at every sample setting.
+  for (let i = 0; i < 200000; i += 2) {
+    left = Math.min(left, points[i]);
+    right = Math.max(right, points[i]);
+    bottom = Math.min(bottom, points[i + 1]);
+    top = Math.max(top, points[i + 1]);
+  }
+  const scale = size * (1010 / 1200) / Math.max(right - left, top - bottom);
+  const centerX = (left + right) / 2;
+  const centerY = (bottom + top) / 2;
+  const density = new Float32Array(size * size);
+  for (let i = 0; i < points.length; i += 2) {
+    const x = size / 2 + (points[i] - centerX) * scale;
+    const y = size / 2 - (points[i + 1] - centerY) * scale;
+    const col = Math.floor(x);
+    const row = Math.floor(y);
+    if (col < 1 || col >= size - 2 || row < 1 || row >= size - 2) continue;
+    const dx = x - col;
+    const dy = y - row;
+    const pixel = row * size + col;
+    density[pixel] += (1 - dx) * (1 - dy);
+    density[pixel + 1] += dx * (1 - dy);
+    density[pixel + size] += (1 - dx) * dy;
+    density[pixel + size + 1] += dx * dy;
+  }
+
+  const image = context.createImageData(size, size);
+  const ramp = coloursForSeed(seedNumber);
+  // Keep the black background opaque. Only points in the orbit receive colour.
+  for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
+  for (let y = 1; y < size - 1; y++) {
+    for (let x = 1; x < size - 1; x++) {
+      const p = y * size + x;
+      const axis = density[p - 1] + density[p + 1] + density[p - size] + density[p + size];
+      const diagonal = density[p - size - 1] + density[p - size + 1] +
+        density[p + size - 1] + density[p + size + 1];
+      const deposit = density[p] * 0.39 + axis * 0.105 + diagonal * 0.0475;
+      if (deposit === 0) continue;
+
+      const hash = Math.imul((p ^ 0x9e3779b9) ^ (p >>> 11), 0x85ebca6b);
+      const tooth = ((hash ^ (hash >>> 16)) >>> 24) / 255;
+      const pressure = 0.75 + tooth * 0.5;
+      const graphite = 188 * (1 - Math.exp(-Math.max(0, deposit - 0.09) * 0.82));
+      const intensity = Math.min(255, Math.round(255 * graphite * pressure / 210));
+      const [red, green, blue] = multicolour
+        ? multicolourAt(x / size, y / size, intensity)
+        : ramp[intensity];
+      const pixel = p * 4;
+      image.data[pixel] = red;
+      image.data[pixel + 1] = green;
+      image.data[pixel + 2] = blue;
+    }
+  }
+  context.putImageData(image, 0, 0);
+}
+
+
+for (const [id, seed, multicolour] of [["current", 1, false], ["experiment", 1, true], ["variation", 8, true]]) {
+  const canvas = document.getElementById(id);
+  renderColour(canvas.getContext("2d"), canvas.width, seed, 500000, multicolour);
+}
+  </script>
+</body>
+</html>
