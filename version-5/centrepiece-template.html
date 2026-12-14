@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chhaya · Centred poster template</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #171717; color: #f2f2f2; }
+    body { margin: 0; padding: 16px; display: grid; justify-items: center; gap: 12px; }
+    .toolbar { width: min(100%, 720px); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .toolbar button { font: inherit; padding: 7px 12px; cursor: pointer; }
+    #poster { width: min(100%, calc(100svh - 104px), 720px); aspect-ratio: 1; position: relative; background: #fff; }
+    .tile { position: absolute; display: block; overflow: hidden; border: 0; padding: 0; border-radius: 0; background: #292929; cursor: pointer; }
+    .tile:hover, .tile.dragging { box-shadow: inset 0 0 0 2px #bbb; }
+    .tile:focus-visible { outline: 2px solid #a4cfff; outline-offset: -3px; }
+    .tile img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    #status { width: min(100%, 720px); margin: 0; font-size: 14px; }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Click any square or drop a PNG, JPEG, or WebP into it.</span>
+    <button id="save" type="button">Download SVG</button>
+  </div>
+  <div id="poster" role="group" aria-label="Text-free poster with one large centre square and twelve smaller squares around it"></div>
+  <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+  <p id="status" role="status"></p>
+  <script>
+const posterSize = 44;
+const border = 1;
+const gutter = 1;
+const small = (posterSize - 2 * border - 3 * gutter) / 4;
+const step = small + gutter;
+const tiles = [
+  { x: border + step, y: border + step, size: 2 * small + gutter, image: null, revision: 0 },
+];
+
+for (let row = 0; row < 4; row++) {
+  for (let column = 0; column < 4; column++) {
+    if (row > 0 && row < 3 && column > 0 && column < 3) continue;
+    tiles.push({
+      x: border + column * step,
+      y: border + row * step,
+      size: small,
+      image: null,
+      revision: 0,
+    });
+  }
+}
+
+const poster = document.getElementById('poster');
+const picker = document.getElementById('image-file');
+const status = document.getElementById('status');
+let selectedTile;
+
+async function loadImage(tile, button, file) {
+  if (!file) return;
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+    status.textContent = 'Choose a PNG, JPEG, or WebP image.';
+    return;
+  }
+  const revision = ++tile.revision;
+  try {
+    const data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+    const image = document.createElement('img');
+    image.alt = '';
+    image.src = data;
+    await image.decode();
+    if (tile.revision !== revision) return;
+    tile.image = data;
+    button.replaceChildren(image);
+    status.textContent = '';
+  } catch {
+    if (tile.revision === revision) status.textContent = 'That image could not be opened.';
+  }
+}
+
+tiles.forEach((tile, index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'tile';
+  button.setAttribute('aria-label', (index === 0 ? 'Choose centre artwork' : 'Choose surrounding artwork ' + index) + ', ' + tile.size + ' inches square');
+  button.style.left = tile.x / posterSize * 100 + '%';
+  button.style.top = tile.y / posterSize * 100 + '%';
+  button.style.width = button.style.height = tile.size / posterSize * 100 + '%';
+  button.onclick = () => {
+    selectedTile = { tile, button };
+    picker.click();
+  };
+  button.ondragover = event => { event.preventDefault(); button.classList.add('dragging'); };
+  button.ondragleave = () => button.classList.remove('dragging');
+  button.ondrop = event => {
+    event.preventDefault();
+    button.classList.remove('dragging');
+    loadImage(tile, button, event.dataTransfer.files[0]);
+  };
+  poster.appendChild(button);
+});
+poster.ondragover = event => event.preventDefault();
+poster.ondrop = event => event.preventDefault();
+
+picker.onchange = () => {
+  const file = picker.files[0];
+  picker.value = '';
+  if (selectedTile && file) loadImage(selectedTile.tile, selectedTile.button, file);
+};
+
+function posterSvg() {
+  const parts = ['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="44in" height="44in" viewBox="0 0 44 44">', '<rect width="44" height="44" fill="#fff"/>'];
+  tiles.forEach(({x, y, size, image}, index) => {
+    const dimensions = 'x="' + x + '" y="' + y + '" width="' + size + '" height="' + size + '"';
+    const id = 'artwork-' + (index + 1);
+    parts.push('<g id="' + id + '">');
+    if (image) {
+      const clip = id + '-clip';
+      parts.push('<defs><clipPath id="' + clip + '"><rect ' + dimensions + '/></clipPath></defs>');
+      parts.push('<image ' + dimensions + ' preserveAspectRatio="xMidYMid slice" clip-path="url(#' + clip + ')" xlink:href="' + image + '"/>');
+    } else {
+      parts.push('<rect ' + dimensions + ' fill="#292929"/>');
+    }
+    parts.push('</g>');
+  });
+  return parts.join('') + '</svg>';
+}
+
+document.getElementById('save').onclick = () => {
+  const url = URL.createObjectURL(new Blob([posterSvg()], {type: 'image/svg+xml'}));
+  const link = document.createElement('a');
+  link.download = 'chhaya-44-inch-centrepiece.svg';
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+  </script>
+</body>
+</html>
