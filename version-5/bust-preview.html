@@ -8,7 +8,7 @@ canvas{background:#000}.sheet-grid button{background:#000;color:#eeeae0;border-c
 .palette-legend li span{width:10px;height:10px;border-radius:50%;flex:none}
 section .palette-legend{width:min(100%,680px);margin:0}
 .boundary-toggle{display:flex;align-items:center;gap:9px;font-size:12px;color:#eeeae0}.boundary-toggle input{width:16px;height:16px;accent-color:#c73a31}
-</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Chhaya</h1><p>Bust boundary preview</p></div></div><nav class="tabs" aria-label="Artwork views"><button id="tab-press" aria-selected="true">Press</button><button id="tab-sheet" aria-selected="false">Sheet</button><button id="tab-about" aria-selected="false">About</button></nav></header><main><aside><p class="hint">Switch the bust boundary off to compare the same seed in open space.</p><label class="boundary-toggle" for="boundary"><input id="boundary" type="checkbox" checked> Bust boundary</label><label for="amount">Number of marks: <span id="amountValue">500000</span></label><input type="range" id="amount" min="100000" max="1000000" step="50000" value="500000"><label for="seed">Seed</label><div id="seed-row"><button id="seed-prev" aria-label="Previous seed">←</button><input id="seed" type="number" value="1" min="1" max="999999"><button id="seed-next" aria-label="Next seed">→</button><button id="seed-random" aria-label="Random seed">⚄</button></div><p class="hint">More marks brighten the areas where paths cross.</p><button id="reset">Reset</button></aside><section><canvas id="art" width="1200" height="1200" role="img" aria-label="Fine coloured attractor paths on black, with an optional invisible bust-shaped boundary"></canvas><ul id="palette-legend" class="palette-legend" aria-label="Emotions in this seed"></ul><div class="bar"><span id="status">Drawing…</span><div><button id="download-svg">Download SVG</button> <button id="download">Download PNG</button> <button id="copy">Copy link</button></div></div></section></main><article id="sheet-panel"><h2>Sheet</h2><p>Choose a shape to open its seed in the Press.</p><div class="sheet-grid" id="sheet-grid"></div></article><article id="about-panel"><h2>Chhaya</h2><p>Between the order and chaos</p><p>Chhaya explores the difference between the calm face we show to others and the many thoughts and feelings we experience within.</p><p>A Peter de Jong attractor builds each drawing one point at a time. Each drawing holds two or three emotions in the same shape. The colours mingle where their paths cross.</p><p>An invisible side-profile contour guides the positions of the marks. The attractor’s paths stretch through the shoulders and narrow at the neck. The portrait emerges from the marks themselves.</p><p><a href="./">Back to version 5</a></p></article><footer>Chhaya · An experiment in order, chaos and fitting in</footer><script>
+</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Chhaya</h1><p>Bust boundary preview</p></div></div><nav class="tabs" aria-label="Artwork views"><button id="tab-press" aria-selected="true">Press</button><button id="tab-sheet" aria-selected="false">Sheet</button><button id="tab-about" aria-selected="false">About</button></nav></header><main><aside><p class="hint">Each seed blends three emotion colours in a loop. Switch the bust boundary off to compare the original shape.</p><label class="boundary-toggle" for="boundary"><input id="boundary" type="checkbox" checked> Bust boundary</label><label for="amount">Number of marks: <span id="amountValue">500000</span></label><input type="range" id="amount" min="100000" max="1000000" step="50000" value="500000"><label for="seed">Seed</label><div id="seed-row"><button id="seed-prev" aria-label="Previous seed">←</button><input id="seed" type="number" value="1" min="1" max="999999"><button id="seed-next" aria-label="Next seed">→</button><button id="seed-random" aria-label="Random seed">⚄</button></div><p class="hint">More marks brighten the areas where paths cross.</p><button id="reset">Reset</button></aside><section><canvas id="art" width="1200" height="1200" role="img" aria-label="Fine coloured attractor paths on black, with an optional invisible bust-shaped boundary"></canvas><ul id="palette-legend" class="palette-legend" aria-label="Emotions in this seed"></ul><div class="bar"><span id="status">Drawing…</span><div><button id="download-svg">Download SVG</button> <button id="download">Download PNG</button> <button id="copy">Copy link</button></div></div></section></main><article id="sheet-panel"><h2>Sheet</h2><p>Choose a shape to open its seed in the Press.</p><div class="sheet-grid" id="sheet-grid"></div></article><article id="about-panel"><h2>Chhaya</h2><p>Between the order and chaos</p><p>Chhaya explores the difference between the calm face we show to others and the many thoughts and feelings we experience within.</p><p>A Peter de Jong attractor builds each drawing one point at a time. Each drawing holds three emotions. Its colours blend continuously from the first to the second, the second to the third, and back to the first.</p><p>An invisible side-profile contour guides the positions of the marks. The attractor’s paths stretch through the shoulders and narrow at the neck. The portrait emerges from the marks themselves.</p><p><a href="./">Back to version 5</a></p></article><footer>Chhaya · An experiment in order, chaos and fitting in</footer><script>
 const attractorSystems = [
   [-2.0, -2.0, -1.2, 2.0],
   [1.4, -2.3, 2.4, -2.1],
@@ -72,41 +72,41 @@ function makeOrbit(seedNumber, count) {
 }
 
 const colourStudies = [
-  [['Wonder', [95, 82, 235]], ['Longing', [212, 75, 225]], ['Tenderness', [251, 195, 246]]],
-  [['Vulnerability', [158, 51, 125]], ['Affection', [255, 181, 196]]],
-  [['Anxiety', [34, 102, 190]], ['Calm', [147, 242, 230]]],
-  [['Unease', [77, 105, 39]], ['Curiosity', [225, 235, 94]]],
-  [['Anger', [180, 25, 69]], ['Excitement', [255, 141, 104]]],
+  [['Wonder', [95, 82, 235]], ['Longing', [212, 75, 225]], ['Tenderness', [253, 181, 124]]],
+  [['Vulnerability', [158, 51, 125]], ['Affection', [255, 181, 196]], ['Trust', [224, 159, 238]]],
+  [['Anxiety', [34, 102, 190]], ['Calm', [147, 242, 230]], ['Hope', [156, 182, 246]]],
+  [['Unease', [77, 105, 39]], ['Curiosity', [225, 235, 94]], ['Caution', [71, 165, 157]]],
+  [['Anger', [180, 25, 69]], ['Excitement', [255, 141, 104]], ['Resolve', [244, 192, 110]]],
   [['Loneliness', [80, 77, 180]], ['Longing', [152, 105, 222]], ['Hope', [245, 179, 232]]],
   [['Restlessness', [214, 99, 22]], ['Joy', [254, 181, 49]], ['Relief', [255, 243, 164]]],
   [['Apprehension', [25, 119, 110]], ['Relief', [75, 194, 139]], ['Contentment', [202, 246, 173]]],
-  [['Grief', [62, 78, 158]], ['Acceptance', [178, 192, 237]]],
-  [['Doubt', [57, 79, 157]], ['Resolve', [154, 216, 236]]],
-  [['Envy', [44, 123, 101]], ['Admiration', [190, 232, 102]]],
-  [['Frustration', [159, 46, 85]], ['Courage', [255, 146, 121]]],
-  [['Nostalgia', [159, 79, 61]], ['Comfort', [255, 217, 157]]],
-  [['Awe', [87, 63, 192]], ['Playfulness', [239, 144, 228]]],
+  [['Grief', [62, 78, 158]], ['Acceptance', [178, 192, 237]], ['Longing', [132, 114, 202]]],
+  [['Doubt', [57, 79, 157]], ['Resolve', [154, 216, 236]], ['Hope', [103, 173, 223]]],
+  [['Envy', [44, 123, 101]], ['Admiration', [190, 232, 102]], ['Curiosity', [122, 190, 165]]],
+  [['Frustration', [159, 46, 85]], ['Courage', [255, 146, 121]], ['Determination', [220, 91, 154]]],
+  [['Nostalgia', [159, 79, 61]], ['Comfort', [255, 217, 157]], ['Melancholy', [174, 107, 180]]],
+  [['Awe', [87, 63, 192]], ['Playfulness', [239, 144, 228]], ['Delight', [241, 186, 132]]],
   [['Melancholy', [63, 83, 181]], ['Hope', [118, 153, 241]], ['Anticipation', [202, 218, 255]]],
   [['Embarrassment', [147, 52, 118]], ['Pride', [222, 91, 137]], ['Affection', [255, 194, 191]]],
   [['Overwhelm', [41, 89, 172]], ['Curiosity', [44, 165, 199]], ['Ease', [168, 244, 219]]],
   [['Grief', [72, 65, 157]], ['Gratitude', [151, 101, 198]], ['Acceptance', [232, 186, 226]]],
-  [['Homesickness', [61, 83, 168]], ['Comfort', [161, 221, 239]]],
+  [['Homesickness', [61, 83, 168]], ['Comfort', [161, 221, 239]], ['Longing', [139, 133, 224]]],
   [['Irritation', [170, 49, 83]], ['Spontaneity', [240, 133, 114]], ['Amusement', [253, 217, 165]]],
-  [['Envy', [56, 109, 68]], ['Hope', [190, 220, 119]]],
+  [['Envy', [56, 109, 68]], ['Hope', [190, 220, 119]], ['Admiration', [103, 186, 165]]],
   [['Guardedness', [93, 69, 155]], ['Trust', [167, 134, 224]], ['Belonging', [230, 188, 240]]],
-  [['Disappointment', [55, 86, 147]], ['Tenderness', [167, 196, 241]]],
+  [['Disappointment', [55, 86, 147]], ['Tenderness', [167, 196, 241]], ['Hope', [190, 156, 226]]],
   [['Defiance', [160, 42, 85]], ['Confidence', [216, 99, 155]], ['Ease', [252, 184, 190]]],
-  [['Uncertainty', [26, 111, 126]], ['Discovery', [141, 232, 215]]],
+  [['Uncertainty', [26, 111, 126]], ['Discovery', [141, 232, 215]], ['Anticipation', [103, 140, 229]]],
   [['Worry', [118, 78, 183]], ['Relief', [185, 143, 230]], ['Gratitude', [251, 210, 230]]],
-  [['Longing', [104, 63, 158]], ['Anticipation', [235, 147, 214]]],
+  [['Longing', [104, 63, 158]], ['Anticipation', [235, 147, 214]], ['Hope', [238, 193, 166]]],
   [['Overwhelm', [65, 72, 167]], ['Focus', [101, 142, 229]], ['Calm', [187, 218, 250]]],
-  [['Jealousy', [105, 109, 36]], ['Acceptance', [218, 225, 116]]],
+  [['Jealousy', [105, 109, 36]], ['Acceptance', [218, 225, 116]], ['Understanding', [130, 193, 141]]],
   [['Impatience', [177, 70, 41]], ['Delight', [245, 136, 91]], ['Joy', [255, 219, 142]]],
-  [['Resentment', [142, 50, 91]], ['Compassion', [247, 180, 202]]],
+  [['Resentment', [142, 50, 91]], ['Compassion', [247, 180, 202]], ['Forgiveness', [235, 151, 137]]],
   [['Disquiet', [65, 65, 160]], ['Awe', [130, 115, 226]], ['Wonder', [209, 180, 253]]],
-  [['Shyness', [129, 72, 163]], ['Pride', [233, 150, 217]]],
+  [['Shyness', [129, 72, 163]], ['Pride', [233, 150, 217]], ['Courage', [244, 185, 141]]],
   [['Vulnerability', [28, 114, 117]], ['Belonging', [74, 181, 147]], ['Contentment', [212, 239, 177]]],
-  [['Regret', [151, 61, 78]], ['Forgiveness', [250, 184, 154]]],
+  [['Regret', [151, 61, 78]], ['Forgiveness', [250, 184, 154]], ['Acceptance', [230, 141, 167]]],
   [['Tension', [76, 96, 175]], ['Curiosity', [108, 179, 230]], ['Surprise', [199, 238, 238]]],
 ];
 
@@ -132,14 +132,13 @@ function showPalette(legend, seedNumber) {
   }
 }
 
-function colourRamp(stops) {
-  return Array.from({ length: 65 }, (_, index) => {
-    const position = index * (stops.length - 1) / 64;
-    const segment = Math.min(stops.length - 2, Math.floor(position));
-    const fraction = position - segment;
-    const weight = fraction * fraction * (3 - 2 * fraction);
-    return stops[segment].map((value, channel) =>
-      value + (stops[segment + 1][channel] - value) * weight);
+function cyclicRamp(stops) {
+  const steps = 128;
+  return Array.from({ length: steps * stops.length }, (_, index) => {
+    const stop = Math.floor(index / steps);
+    const fraction = (index % steps) / steps;
+    const next = stops[(stop + 1) % stops.length];
+    return stops[stop].map((value, channel) => value + (next[channel] - value) * fraction);
   });
 }
 
@@ -217,11 +216,9 @@ function renderColour(context, size, seedNumber, count, useBoundary = true) {
   }
 
   const image = context.createImageData(size, size);
-  const ramp = colourRamp(paletteForSeed(seedNumber).map(([, colour]) => colour));
-  const angle = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256 * 2 * Math.PI;
-  const directionX = Math.cos(angle);
-  const directionY = Math.sin(angle);
-  const directionScale = 1.45 / (Math.abs(directionX) + Math.abs(directionY));
+  const ramp = cyclicRamp(paletteForSeed(seedNumber).map(([, colour]) => colour));
+  const phaseOffset = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256;
+  const drawingHeight = useBoundary ? 0.85 * size : (top - bottom) * scale;
   const brightness = Array.from({ length: 129 }, (_, index) => Math.pow(index / 128, 0.9));
   // Keep the black background opaque. Only points in the orbit receive colour.
   for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
@@ -242,11 +239,11 @@ function renderColour(context, size, seedNumber, count, useBoundary = true) {
       if (strength === 0) continue;
 
       const unitX = x / size - 0.5;
-      const unitY = y / size - 0.5;
-      const projection = (unitX * directionX + unitY * directionY) * directionScale;
-      const wave = 0.12 * Math.sin(7 * unitX - 5 * unitY);
-      const position = 0.5 + projection + wave + 0.12 * (strength / 128 - 0.5);
-      const [red, green, blue] = ramp[Math.max(0, Math.min(64, Math.round(position * 64)))];
+      const unitY = (y - size / 2) / drawingHeight + 0.5;
+      const phase = phaseOffset + 1.16 * unitY + 0.23 * unitX +
+        0.08 * Math.sin(7 * unitX - 5 * unitY) + 0.10 * (strength / 128 - 0.5);
+      const wrapped = (phase % 1 + 1) % 1;
+      const [red, green, blue] = ramp[Math.floor(wrapped * ramp.length)];
       const light = brightness[strength];
       const pixel = p * 4;
       image.data[pixel] = Math.round(red * light);
