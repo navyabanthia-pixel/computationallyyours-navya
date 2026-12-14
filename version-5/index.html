@@ -67,15 +67,15 @@ function makeOrbit(seedNumber, count) {
 }
 
 const emotionPalettes = {
-  Wonder: [[102, 141, 255], [217, 108, 232], [255, 193, 125]],
-  Calm: [[91, 125, 234], [120, 228, 208]],
-  Anger: [[232, 72, 109], [254, 147, 82]],
-  Joy: [[255, 129, 117], [255, 201, 91], [241, 237, 161]],
-  Grief: [[93, 118, 192], [180, 188, 230]],
-  Tenderness: [[174, 116, 211], [248, 166, 168]],
-  Unease: [[97, 153, 156], [219, 226, 92]],
-  Longing: [[102, 128, 248], [168, 126, 230], [250, 176, 188]],
-  Relief: [[77, 186, 177], [130, 220, 139], [246, 218, 129]],
+  Wonder: [[95, 82, 235], [212, 75, 225], [251, 195, 246]],
+  Calm: [[34, 102, 190], [147, 242, 230]],
+  Anger: [[180, 25, 69], [255, 141, 104]],
+  Joy: [[214, 99, 22], [254, 181, 49], [255, 243, 164]],
+  Grief: [[62, 78, 158], [178, 192, 237]],
+  Tenderness: [[158, 51, 125], [255, 181, 196]],
+  Unease: [[77, 105, 39], [225, 235, 94]],
+  Longing: [[80, 77, 180], [152, 105, 222], [245, 179, 232]],
+  Relief: [[25, 119, 110], [75, 194, 139], [202, 246, 173]],
 };
 const emotions = Object.keys(emotionPalettes);
 
@@ -91,7 +91,8 @@ function colourRamp(stops) {
   return Array.from({ length: 65 }, (_, index) => {
     const position = index * (stops.length - 1) / 64;
     const segment = Math.min(stops.length - 2, Math.floor(position));
-    const weight = position - segment;
+    const fraction = position - segment;
+    const weight = fraction * fraction * (3 - 2 * fraction);
     return stops[segment].map((value, channel) =>
       value + (stops[segment + 1][channel] - value) * weight);
   });
@@ -131,7 +132,7 @@ function renderColour(context, size, seedNumber, count) {
   const angle = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256 * 2 * Math.PI;
   const directionX = Math.cos(angle);
   const directionY = Math.sin(angle);
-  const directionScale = 1.3 / (Math.abs(directionX) + Math.abs(directionY));
+  const directionScale = 1.45 / (Math.abs(directionX) + Math.abs(directionY));
   const brightness = Array.from({ length: 129 }, (_, index) => Math.pow(index / 128, 0.9));
   // Keep the black background opaque. Only points in the orbit receive colour.
   for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
