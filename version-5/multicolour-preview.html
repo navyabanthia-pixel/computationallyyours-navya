@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chhaya · Contrasting emotion palettes</title>
+  <title>Chhaya · Emotions in one seed</title>
   <style>
     :root { color-scheme: dark; font-family: ui-monospace, Consolas, monospace; background: #111; color: #eeeae0; }
     * { box-sizing: border-box; }
@@ -17,45 +17,49 @@
     figcaption { border-top: 1px solid #444; padding: 12px 0; font-size: 14px; }
     @media (max-width: 820px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 400px) { main { grid-template-columns: 1fr; } }
+  .palette-legend{display:flex;flex-wrap:wrap;gap:7px 15px;list-style:none;padding:0;color:#eeeae0;font-size:13px}
+.palette-legend li{display:inline-flex;align-items:center;gap:7px}
+.palette-legend li span{width:10px;height:10px;border-radius:50%;flex:none}
+    .palette-legend{margin:7px 0 0}
   </style>
 </head>
 <body>
   <header>
-    <h1>Chhaya · Contrasting emotion palettes</h1>
+    <h1>Chhaya · Emotions in one seed</h1>
     <a href="./">Back to version 5</a>
   </header>
   <main>
     <figure>
-      <canvas id="seed-4" width="1200" height="1200" role="img" aria-label="Seed 4, 2 colours on black"></canvas>
-      <figcaption>Seed 4 · Unease · 2 colours</figcaption>
+      <canvas id="seed-1" width="1200" height="1200" role="img" aria-label="Seed 1, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 1<ul id="palette-1" class="palette-legend" aria-label="Emotions in seed 1"></ul></figcaption>
     </figure>
     <figure>
-      <canvas id="seed-11" width="1200" height="1200" role="img" aria-label="Seed 11, 2 colours on black"></canvas>
-      <figcaption>Seed 11 · Tenderness · 2 colours</figcaption>
+      <canvas id="seed-4" width="1200" height="1200" role="img" aria-label="Seed 4, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 4<ul id="palette-4" class="palette-legend" aria-label="Emotions in seed 4"></ul></figcaption>
     </figure>
     <figure>
-      <canvas id="seed-12" width="1200" height="1200" role="img" aria-label="Seed 12, 2 colours on black"></canvas>
-      <figcaption>Seed 12 · Calm · 2 colours</figcaption>
+      <canvas id="seed-8" width="1200" height="1200" role="img" aria-label="Seed 8, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 8<ul id="palette-8" class="palette-legend" aria-label="Emotions in seed 8"></ul></figcaption>
     </figure>
     <figure>
-      <canvas id="seed-14" width="1200" height="1200" role="img" aria-label="Seed 14, 2 colours on black"></canvas>
-      <figcaption>Seed 14 · Anger · 2 colours</figcaption>
+      <canvas id="seed-11" width="1200" height="1200" role="img" aria-label="Seed 11, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 11<ul id="palette-11" class="palette-legend" aria-label="Emotions in seed 11"></ul></figcaption>
     </figure>
     <figure>
-      <canvas id="seed-1" width="1200" height="1200" role="img" aria-label="Seed 1, 3 colours on black"></canvas>
-      <figcaption>Seed 1 · Wonder · 3 colours</figcaption>
+      <canvas id="seed-12" width="1200" height="1200" role="img" aria-label="Seed 12, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 12<ul id="palette-12" class="palette-legend" aria-label="Emotions in seed 12"></ul></figcaption>
     </figure>
     <figure>
-      <canvas id="seed-8" width="1200" height="1200" role="img" aria-label="Seed 8, 3 colours on black"></canvas>
-      <figcaption>Seed 8 · Relief · 3 colours</figcaption>
+      <canvas id="seed-13" width="1200" height="1200" role="img" aria-label="Seed 13, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 13<ul id="palette-13" class="palette-legend" aria-label="Emotions in seed 13"></ul></figcaption>
     </figure>
     <figure>
-      <canvas id="seed-15" width="1200" height="1200" role="img" aria-label="Seed 15, 3 colours on black"></canvas>
-      <figcaption>Seed 15 · Longing · 3 colours</figcaption>
+      <canvas id="seed-15" width="1200" height="1200" role="img" aria-label="Seed 15, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 15<ul id="palette-15" class="palette-legend" aria-label="Emotions in seed 15"></ul></figcaption>
     </figure>
     <figure>
-      <canvas id="seed-16" width="1200" height="1200" role="img" aria-label="Seed 16, 3 colours on black"></canvas>
-      <figcaption>Seed 16 · Joy · 3 colours</figcaption>
+      <canvas id="seed-17" width="1200" height="1200" role="img" aria-label="Seed 17, with multiple emotion colours on black"></canvas>
+      <figcaption>Seed 17<ul id="palette-17" class="palette-legend" aria-label="Emotions in seed 17"></ul></figcaption>
     </figure>
   </main>
   <script>
@@ -122,25 +126,47 @@ function makeOrbit(seedNumber, count) {
   return points;
 }
 
-const emotionPalettes = {
-  Wonder: [[95, 82, 235], [212, 75, 225], [251, 195, 246]],
-  Calm: [[34, 102, 190], [147, 242, 230]],
-  Anger: [[180, 25, 69], [255, 141, 104]],
-  Joy: [[214, 99, 22], [254, 181, 49], [255, 243, 164]],
-  Grief: [[62, 78, 158], [178, 192, 237]],
-  Tenderness: [[158, 51, 125], [255, 181, 196]],
-  Unease: [[77, 105, 39], [225, 235, 94]],
-  Longing: [[80, 77, 180], [152, 105, 222], [245, 179, 232]],
-  Relief: [[25, 119, 110], [75, 194, 139], [202, 246, 173]],
-};
-const emotions = Object.keys(emotionPalettes);
-
-function emotionForSeed(seedNumber) {
-  return emotions[((seedNumber - 1) * 5) % emotions.length];
-}
+const colourStudies = [
+  [['Wonder', [95, 82, 235]], ['Longing', [212, 75, 225]], ['Tenderness', [251, 195, 246]]],
+  [['Vulnerability', [158, 51, 125]], ['Affection', [255, 181, 196]]],
+  [['Anxiety', [34, 102, 190]], ['Calm', [147, 242, 230]]],
+  [['Unease', [77, 105, 39]], ['Curiosity', [225, 235, 94]]],
+  [['Anger', [180, 25, 69]], ['Excitement', [255, 141, 104]]],
+  [['Loneliness', [80, 77, 180]], ['Longing', [152, 105, 222]], ['Hope', [245, 179, 232]]],
+  [['Restlessness', [214, 99, 22]], ['Joy', [254, 181, 49]], ['Relief', [255, 243, 164]]],
+  [['Apprehension', [25, 119, 110]], ['Relief', [75, 194, 139]], ['Contentment', [202, 246, 173]]],
+  [['Grief', [62, 78, 158]], ['Acceptance', [178, 192, 237]]],
+  [['Doubt', [57, 79, 157]], ['Resolve', [154, 216, 236]]],
+  [['Envy', [44, 123, 101]], ['Admiration', [190, 232, 102]]],
+  [['Frustration', [159, 46, 85]], ['Courage', [255, 146, 121]]],
+  [['Nostalgia', [159, 79, 61]], ['Comfort', [255, 217, 157]]],
+  [['Awe', [87, 63, 192]], ['Playfulness', [239, 144, 228]]],
+  [['Melancholy', [63, 83, 181]], ['Hope', [118, 153, 241]], ['Anticipation', [202, 218, 255]]],
+  [['Embarrassment', [147, 52, 118]], ['Pride', [222, 91, 137]], ['Affection', [255, 194, 191]]],
+  [['Overwhelm', [41, 89, 172]], ['Curiosity', [44, 165, 199]], ['Ease', [168, 244, 219]]],
+  [['Grief', [72, 65, 157]], ['Gratitude', [151, 101, 198]], ['Acceptance', [232, 186, 226]]],
+];
 
 function paletteForSeed(seedNumber) {
-  return emotionPalettes[emotionForSeed(seedNumber)];
+  const index = seedNumber - 1;
+  const round = Math.floor(index / colourStudies.length);
+  return colourStudies[(index + round * 7) % colourStudies.length];
+}
+
+function emotionNames(seedNumber) {
+  return paletteForSeed(seedNumber).map(([emotion]) => emotion);
+}
+
+function showPalette(legend, seedNumber) {
+  legend.replaceChildren();
+  for (const [emotion, colour] of paletteForSeed(seedNumber)) {
+    const item = document.createElement('li');
+    const swatch = document.createElement('span');
+    swatch.setAttribute('aria-hidden', 'true');
+    swatch.style.backgroundColor = 'rgb(' + colour.join(',') + ')';
+    item.append(swatch, emotion);
+    legend.appendChild(item);
+  }
 }
 
 function colourRamp(stops) {
@@ -184,7 +210,7 @@ function renderColour(context, size, seedNumber, count) {
   }
 
   const image = context.createImageData(size, size);
-  const ramp = colourRamp(paletteForSeed(seedNumber));
+  const ramp = colourRamp(paletteForSeed(seedNumber).map(([, colour]) => colour));
   const angle = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256 * 2 * Math.PI;
   const directionX = Math.cos(angle);
   const directionY = Math.sin(angle);
@@ -225,9 +251,10 @@ function renderColour(context, size, seedNumber, count) {
 }
 
 
-for (const seed of [4, 11, 12, 14, 1, 8, 15, 16]) {
+for (const seed of [1, 4, 8, 11, 12, 13, 15, 17]) {
   const canvas = document.getElementById("seed-" + seed);
   renderColour(canvas.getContext("2d"), canvas.width, seed, 500000);
+  showPalette(document.getElementById("palette-" + seed), seed);
 }
   </script>
 </body>
