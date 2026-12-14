@@ -3,7 +3,7 @@
 :root{color-scheme:dark;font-family:ui-monospace,Consolas,monospace;background:#141413;color:#eeeae0}*{box-sizing:border-box}body{margin:0}header{padding:22px 28px;border-bottom:3px solid #e7e3d8;display:flex;align-items:center;justify-content:space-between}h1{font-family:Arial,sans-serif;font-size:26px;margin:0 0 5px}header p{margin:0;color:#aaa69c}a{color:#eeeae0}main{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:calc(100vh - 88px)}aside{padding:28px;border-right:1px solid #3c3b38}label{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:25px 0 12px}select,input,button{font:inherit}select,input[type=number]{width:100%;padding:12px;background:#20201e;border:1px solid #777;color:#eee}input[type=range]{width:100%;accent-color:#c73a31}#seed-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#seed{grid-column:1/-1;grid-row:1;width:100%;min-width:0}#seed-row button{grid-row:2}button,.button{background:#eeeae0;color:#161615;border:1px solid #eeeae0;padding:12px 16px;cursor:pointer;text-decoration:none;display:inline-block}button:hover{background:white}.hint{font-family:Arial,sans-serif;color:#a6a29a;line-height:1.5;font-size:14px}section{background:#1c1c1b;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;gap:16px}canvas{display:block;width:min(100%,680px);height:auto;background:white;box-shadow:0 4px 24px #0003}.bar{width:min(100%,680px);display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:#aaa;font-size:12px}footer{padding:16px 28px;border-top:1px solid #3c3b38;color:#999;font-size:12px}@media(max-width:760px){main{display:flex;flex-direction:column}aside{border-right:0;border-bottom:1px solid #3c3b38}section{padding:18px}}.brand{display:flex;gap:16px;align-items:center}.mark{width:32px;height:32px;border:3px solid #eeeae0;display:block;position:relative}.mark:after{content:'';position:absolute;right:0;top:0;width:8px;height:12px;background:#c73a31}.tabs{display:flex;gap:6px}.tabs button{background:transparent;color:#eeeae0;border:1px solid #eeeae0;border-radius:3px;text-transform:uppercase;letter-spacing:.06em}.tabs button[aria-selected=true]{background:#eeeae0;color:#141413}main{grid-template-columns: minmax(280px,24%) minmax(0,1fr)}aside{background:#141413;padding:30px 28px}aside label{color:#aaa69c}aside .hint{padding-bottom:16px;border-bottom:1px solid #383735}#reset{width:100%;background:transparent;color:#aaa69c;border-color:#555;text-transform:uppercase}.bar{width:100%;max-width:none;border-top:3px solid #eeeae0;padding:16px 0 0;margin-top:10px}#about-panel,#sheet-panel{display:none;padding:40px;max-width:1000px;margin:auto;font-family:Arial,sans-serif;line-height:1.6}#about-panel h2,#sheet-panel h2{font-size:28px}.sheet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}.sheet-grid button{padding:8px;background:#fff;color:#222}.sheet-grid img{display:block;width:100%;height:auto}.sheet-grid span{display:block;padding:5px} @media(max-width:760px){.brand h1{font-size:21px}.tabs button{padding:9px 8px;font-size:11px}header{padding:16px;gap:8px;flex-wrap:wrap}}
 main[hidden]{display:none}
 canvas{background:#000}.sheet-grid button{background:#000;color:#eeeae0;border-color:#555}
-</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Chhaya</h1><p>Between the order and chaos</p></div></div><nav class="tabs" aria-label="Artwork views"><button id="tab-press" aria-selected="true">Press</button><button id="tab-sheet" aria-selected="false">Sheet</button><button id="tab-about" aria-selected="false">About</button></nav></header><main><aside><p class="hint">Change the seed to discover a new shape and an emotion-inspired palette.</p><label for="amount">Number of marks: <span id="amountValue">500000</span></label><input type="range" id="amount" min="100000" max="1000000" step="50000" value="500000"><label for="seed">Seed</label><div id="seed-row"><button id="seed-prev" aria-label="Previous seed">←</button><input id="seed" type="number" value="1" min="1" max="999999"><button id="seed-next" aria-label="Next seed">→</button><button id="seed-random" aria-label="Random seed">⚄</button></div><p class="hint">More marks brighten the areas where paths cross.</p><button id="reset">Reset</button></aside><section><canvas id="art" width="1200" height="1200" role="img" aria-label="Fine coloured attractor paths overlapping on a black background"></canvas><div class="bar"><span id="status">Drawing…</span><div><button id="download-svg">Download SVG</button> <button id="download">Download PNG</button> <button id="copy">Copy link</button></div></div></section></main><article id="sheet-panel"><h2>Sheet</h2><p>Choose a shape to open its seed in the Press.</p><div class="sheet-grid" id="sheet-grid"></div></article><article id="about-panel"><h2>Chhaya</h2><p>Between the order and chaos</p><p>Chhaya explores the difference between the calm face we show to others and the many thoughts and feelings we experience within.</p><p>A Peter de Jong attractor builds each drawing one point at a time. Each seed generates a shape and selects an emotion-inspired palette. Colours deepen and brighten where paths gather.</p><p><a href="https://github.com/navyabanthia-pixel/computationallyyours-navya/blob/main/versions.md">All artwork versions</a></p></article><footer>Chhaya · An experiment in order, chaos and fitting in</footer><script>
+</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Chhaya</h1><p>Between the order and chaos</p></div></div><nav class="tabs" aria-label="Artwork views"><button id="tab-press" aria-selected="true">Press</button><button id="tab-sheet" aria-selected="false">Sheet</button><button id="tab-about" aria-selected="false">About</button></nav></header><main><aside><p class="hint">Each seed pairs a shape with an emotion-inspired palette of two or three colours.</p><label for="amount">Number of marks: <span id="amountValue">500000</span></label><input type="range" id="amount" min="100000" max="1000000" step="50000" value="500000"><label for="seed">Seed</label><div id="seed-row"><button id="seed-prev" aria-label="Previous seed">←</button><input id="seed" type="number" value="1" min="1" max="999999"><button id="seed-next" aria-label="Next seed">→</button><button id="seed-random" aria-label="Random seed">⚄</button></div><p class="hint">More marks brighten the areas where paths cross.</p><button id="reset">Reset</button></aside><section><canvas id="art" width="1200" height="1200" role="img" aria-label="Fine coloured attractor paths overlapping on a black background"></canvas><div class="bar"><span id="status">Drawing…</span><div><button id="download-svg">Download SVG</button> <button id="download">Download PNG</button> <button id="copy">Copy link</button></div></div></section></main><article id="sheet-panel"><h2>Sheet</h2><p>Choose a shape to open its seed in the Press.</p><div class="sheet-grid" id="sheet-grid"></div></article><article id="about-panel"><h2>Chhaya</h2><p>Between the order and chaos</p><p>Chhaya explores the difference between the calm face we show to others and the many thoughts and feelings we experience within.</p><p>A Peter de Jong attractor builds each drawing one point at a time. Each seed draws from two or three colours on black. The grain is faint in open areas and stronger where paths gather.</p><p><a href="https://github.com/navyabanthia-pixel/computationallyyours-navya/blob/main/versions.md">All artwork versions</a></p></article><footer>Chhaya · An experiment in order, chaos and fitting in</footer><script>
 const attractorSystems = [
   [-2.0, -2.0, -1.2, 2.0],
   [1.4, -2.3, 2.4, -2.1],
@@ -66,17 +66,16 @@ function makeOrbit(seedNumber, count) {
   return points;
 }
 
-// The names describe the colour studies. The seed chooses which study to use.
 const emotionPalettes = {
-  Wonder: [[0, 0, 0], [31, 19, 93], [113, 55, 210], [239, 99, 151], [255, 225, 151]],
-  Calm: [[0, 0, 0], [24, 40, 97], [38, 112, 189], [49, 203, 191], [209, 255, 214]],
-  Anger: [[0, 0, 0], [64, 13, 46], [179, 39, 75], [250, 115, 65], [255, 222, 149]],
-  Joy: [[0, 0, 0], [77, 28, 12], [190, 82, 23], [249, 184, 48], [255, 247, 171]],
-  Grief: [[0, 0, 0], [20, 27, 52], [55, 76, 128], [115, 145, 195], [210, 225, 245]],
-  Tenderness: [[0, 0, 0], [62, 27, 54], [140, 62, 108], [228, 124, 153], [255, 216, 197]],
-  Unease: [[0, 0, 0], [31, 50, 20], [79, 111, 33], [167, 192, 52], [238, 232, 174]],
-  Longing: [[0, 0, 0], [40, 23, 82], [90, 73, 163], [165, 127, 217], [250, 206, 229]],
-  Relief: [[0, 0, 0], [14, 47, 40], [30, 124, 79], [95, 196, 126], [234, 244, 174]],
+  Wonder: [[102, 141, 255], [217, 108, 232], [255, 193, 125]],
+  Calm: [[91, 125, 234], [120, 228, 208]],
+  Anger: [[232, 72, 109], [254, 147, 82]],
+  Joy: [[255, 129, 117], [255, 201, 91], [241, 237, 161]],
+  Grief: [[93, 118, 192], [180, 188, 230]],
+  Tenderness: [[174, 116, 211], [248, 166, 168]],
+  Unease: [[97, 153, 156], [219, 226, 92]],
+  Longing: [[102, 128, 248], [168, 126, 230], [250, 176, 188]],
+  Relief: [[77, 186, 177], [130, 220, 139], [246, 218, 129]],
 };
 const emotions = Object.keys(emotionPalettes);
 
@@ -84,23 +83,17 @@ function emotionForSeed(seedNumber) {
   return emotions[((seedNumber - 1) * 5) % emotions.length];
 }
 
-function coloursForSeed(seedNumber) {
-  const stops = emotionPalettes[emotionForSeed(seedNumber)];
-  const hash = Math.imul(seedNumber ^ 1, 0x45d9f3b) >>> 0;
-  const amount = (hash >>> 24) / 255 * 0.16;
-  const offset = hash & 1 ? 1 : 2;
-  // Vary the hue slightly within each emotion, without shifting black.
-  return colourRamp(stops.map(stop => stop.map((value, channel) =>
-    value + (stop[(channel + offset) % 3] - value) * amount)));
+function paletteForSeed(seedNumber) {
+  return emotionPalettes[emotionForSeed(seedNumber)];
 }
 
 function colourRamp(stops) {
-  return Array.from({ length: 256 }, (_, index) => {
-    const position = index * (stops.length - 1) / 255;
+  return Array.from({ length: 65 }, (_, index) => {
+    const position = index * (stops.length - 1) / 64;
     const segment = Math.min(stops.length - 2, Math.floor(position));
     const weight = position - segment;
     return stops[segment].map((value, channel) =>
-      Math.round(value + (stops[segment + 1][channel] - value) * weight));
+      value + (stops[segment + 1][channel] - value) * weight);
   });
 }
 
@@ -134,7 +127,12 @@ function renderColour(context, size, seedNumber, count) {
   }
 
   const image = context.createImageData(size, size);
-  const ramp = coloursForSeed(seedNumber);
+  const ramp = colourRamp(paletteForSeed(seedNumber));
+  const angle = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256 * 2 * Math.PI;
+  const directionX = Math.cos(angle);
+  const directionY = Math.sin(angle);
+  const directionScale = 1.3 / (Math.abs(directionX) + Math.abs(directionY));
+  const brightness = Array.from({ length: 129 }, (_, index) => Math.pow(index / 128, 0.9));
   // Keep the black background opaque. Only points in the orbit receive colour.
   for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
   for (let y = 1; y < size - 1; y++) {
@@ -150,12 +148,20 @@ function renderColour(context, size, seedNumber, count) {
       const tooth = ((hash ^ (hash >>> 16)) >>> 24) / 255;
       const pressure = 0.75 + tooth * 0.5;
       const graphite = 188 * (1 - Math.exp(-Math.max(0, deposit - 0.09) * 0.82));
-      const intensity = Math.min(255, Math.round(255 * graphite * pressure / 210));
-      const [red, green, blue] = ramp[intensity];
+      const strength = Math.min(128, Math.round(128 * graphite * pressure / 210));
+      if (strength === 0) continue;
+
+      const unitX = x / size - 0.5;
+      const unitY = y / size - 0.5;
+      const projection = (unitX * directionX + unitY * directionY) * directionScale;
+      const wave = 0.12 * Math.sin(7 * unitX - 5 * unitY);
+      const position = 0.5 + projection + wave + 0.12 * (strength / 128 - 0.5);
+      const [red, green, blue] = ramp[Math.max(0, Math.min(64, Math.round(position * 64)))];
+      const light = brightness[strength];
       const pixel = p * 4;
-      image.data[pixel] = red;
-      image.data[pixel + 1] = green;
-      image.data[pixel + 2] = blue;
+      image.data[pixel] = Math.round(red * light);
+      image.data[pixel + 1] = Math.round(green * light);
+      image.data[pixel + 2] = Math.round(blue * light);
     }
   }
   context.putImageData(image, 0, 0);
@@ -187,7 +193,7 @@ function draw() {
     lastRender = renderKey;
   }
   amountValue.textContent = count.toLocaleString();
-  status.textContent = 'Seed ' + seedNumber + ' · ' + count.toLocaleString() + ' marks · ' + emotionForSeed(seedNumber) + ' palette';
+  status.textContent = 'Seed ' + seedNumber + ' · ' + count.toLocaleString() + ' marks · ' + emotionForSeed(seedNumber) + ' · ' + paletteForSeed(seedNumber).length + ' colours';
 }
 
 function scheduleDraw() {
@@ -254,7 +260,7 @@ document.getElementById('tab-sheet').onclick = () => {
     const label = document.createElement('span');
     image.src = preview.toDataURL('image/png');
     image.alt = '';
-    label.textContent = 'Seed ' + sheetSeed + ' · ' + emotionForSeed(sheetSeed);
+    label.textContent = 'Seed ' + sheetSeed + ' · ' + emotionForSeed(sheetSeed) + ' · ' + paletteForSeed(sheetSeed).length + ' colours';
     button.append(image, label);
     button.onclick = () => {
       setSeed(sheetSeed);
