@@ -71,24 +71,24 @@ function makeOrbit(seedNumber, count) {
 }
 
 const colourStudies = [
-  [['Wonder', [95, 82, 235]], ['Longing', [212, 75, 225]], ['Tenderness', [251, 195, 246]]],
-  [['Vulnerability', [158, 51, 125]], ['Affection', [255, 181, 196]]],
-  [['Anxiety', [34, 102, 190]], ['Calm', [147, 242, 230]]],
-  [['Unease', [77, 105, 39]], ['Curiosity', [225, 235, 94]]],
-  [['Anger', [180, 25, 69]], ['Excitement', [255, 141, 104]]],
-  [['Loneliness', [80, 77, 180]], ['Longing', [152, 105, 222]], ['Hope', [245, 179, 232]]],
-  [['Restlessness', [214, 99, 22]], ['Joy', [254, 181, 49]], ['Relief', [255, 243, 164]]],
-  [['Apprehension', [25, 119, 110]], ['Relief', [75, 194, 139]], ['Contentment', [202, 246, 173]]],
-  [['Grief', [62, 78, 158]], ['Acceptance', [178, 192, 237]]],
-  [['Doubt', [57, 79, 157]], ['Resolve', [154, 216, 236]]],
-  [['Envy', [44, 123, 101]], ['Admiration', [190, 232, 102]]],
-  [['Frustration', [159, 46, 85]], ['Courage', [255, 146, 121]]],
-  [['Nostalgia', [159, 79, 61]], ['Comfort', [255, 217, 157]]],
-  [['Awe', [87, 63, 192]], ['Playfulness', [239, 144, 228]]],
-  [['Melancholy', [63, 83, 181]], ['Hope', [118, 153, 241]], ['Anticipation', [202, 218, 255]]],
-  [['Embarrassment', [147, 52, 118]], ['Pride', [222, 91, 137]], ['Affection', [255, 194, 191]]],
-  [['Overwhelm', [41, 89, 172]], ['Curiosity', [44, 165, 199]], ['Ease', [168, 244, 219]]],
-  [['Grief', [72, 65, 157]], ['Gratitude', [151, 101, 198]], ['Acceptance', [232, 186, 226]]],
+  [['Wonder', [82, 143, 255]], ['Longing', [241, 84, 176]], ['Tenderness', [255, 216, 116]]],
+  [['Vulnerability', [106, 112, 252]], ['Affection', [255, 142, 181]]],
+  [['Anxiety', [138, 106, 255]], ['Calm', [113, 245, 216]]],
+  [['Unease', [144, 84, 246]], ['Curiosity', [209, 244, 83]]],
+  [['Anger', [242, 69, 107]], ['Excitement', [255, 220, 97]]],
+  [['Loneliness', [73, 119, 251]], ['Longing', [198, 99, 245]], ['Hope', [255, 193, 130]]],
+  [['Restlessness', [248, 97, 122]], ['Joy', [255, 176, 66]], ['Relief', [242, 245, 141]]],
+  [['Apprehension', [60, 144, 248]], ['Relief', [76, 225, 160]], ['Contentment', [246, 230, 120]]],
+  [['Grief', [107, 119, 236]], ['Acceptance', [190, 231, 243]]],
+  [['Doubt', [139, 112, 240]], ['Resolve', [126, 231, 232]]],
+  [['Envy', [82, 221, 155]], ['Admiration', [235, 159, 242]]],
+  [['Frustration', [112, 100, 236]], ['Courage', [255, 158, 88]]],
+  [['Nostalgia', [101, 169, 243]], ['Comfort', [255, 194, 105]]],
+  [['Awe', [100, 146, 252]], ['Playfulness', [247, 125, 215]]],
+  [['Melancholy', [98, 115, 239]], ['Hope', [81, 211, 240]], ['Anticipation', [251, 226, 107]]],
+  [['Embarrassment', [158, 111, 239]], ['Pride', [248, 106, 163]], ['Affection', [255, 199, 135]]],
+  [['Overwhelm', [98, 124, 252]], ['Curiosity', [75, 227, 184]], ['Ease', [225, 243, 139]]],
+  [['Grief', [95, 114, 230]], ['Gratitude', [240, 125, 186]], ['Acceptance', [248, 222, 145]]],
 ];
 
 function paletteForSeed(seedNumber) {
@@ -154,42 +154,70 @@ function renderColour(context, size, seedNumber, count) {
   }
 
   const image = context.createImageData(size, size);
-  const ramp = colourRamp(paletteForSeed(seedNumber).map(([, colour]) => colour));
+  const colours = paletteForSeed(seedNumber).map(([, colour]) => colour);
+  const ramp = colourRamp(colours);
   const angle = (Math.imul(seedNumber, 0x45d9f3b) >>> 24) / 256 * 2 * Math.PI;
   const directionX = Math.cos(angle);
   const directionY = Math.sin(angle);
   const directionScale = 1.45 / (Math.abs(directionX) + Math.abs(directionY));
-  const brightness = Array.from({ length: 129 }, (_, index) => Math.pow(index / 128, 0.9));
-  // Keep the black background opaque. Only points in the orbit receive colour.
-  for (let p = 3; p < image.data.length; p += 4) image.data[p] = 255;
+  const fieldSize = 128;
+  const strengths = new Uint8Array(density.length);
+  const positions = new Uint8Array(density.length);
+  const histogram = new Float64Array(fieldSize);
+  const brightness = Array.from({ length: 129 }, (_, index) => Math.pow(index / 128, 0.73));
+
+  // Rank the colour field by visible graphite so a faint edge cannot swallow a swatch.
   for (let y = 1; y < size - 1; y++) {
+    const unitY = y / size - 0.5;
     for (let x = 1; x < size - 1; x++) {
       const p = y * size + x;
       const axis = density[p - 1] + density[p + 1] + density[p - size] + density[p + size];
       const diagonal = density[p - size - 1] + density[p - size + 1] +
         density[p + size - 1] + density[p + size + 1];
       const deposit = density[p] * 0.39 + axis * 0.105 + diagonal * 0.0475;
-      if (deposit === 0) continue;
+      if (deposit <= 0.09) continue;
 
       const hash = Math.imul((p ^ 0x9e3779b9) ^ (p >>> 11), 0x85ebca6b);
       const tooth = ((hash ^ (hash >>> 16)) >>> 24) / 255;
       const pressure = 0.75 + tooth * 0.5;
-      const graphite = 188 * (1 - Math.exp(-Math.max(0, deposit - 0.09) * 0.82));
+      const graphite = 188 * (1 - Math.exp(-(deposit - 0.09) * 0.82));
       const strength = Math.min(128, Math.round(128 * graphite * pressure / 210));
       if (strength === 0) continue;
 
       const unitX = x / size - 0.5;
-      const unitY = y / size - 0.5;
       const projection = (unitX * directionX + unitY * directionY) * directionScale;
       const wave = 0.12 * Math.sin(7 * unitX - 5 * unitY);
       const position = 0.5 + projection + wave + 0.12 * (strength / 128 - 0.5);
-      const [red, green, blue] = ramp[Math.max(0, Math.min(64, Math.round(position * 64)))];
-      const light = brightness[strength];
-      const pixel = p * 4;
-      image.data[pixel] = Math.round(red * light);
-      image.data[pixel + 1] = Math.round(green * light);
-      image.data[pixel + 2] = Math.round(blue * light);
+      const bin = Math.max(0, Math.min(fieldSize - 1, Math.round(position * (fieldSize - 1))));
+      strengths[p] = strength;
+      positions[p] = bin;
+      histogram[bin] += brightness[strength];
     }
+  }
+
+  let total = 0;
+  const percentiles = histogram.map(weight => {
+    const middle = total + weight / 2;
+    total += weight;
+    return middle;
+  });
+  const swatchIndex = percentiles.map(weight => {
+    if (total === 0) return 0;
+    const position = Math.max(0, Math.min(colours.length - 1, weight / total * colours.length - 0.5));
+    const stop = Math.floor(position);
+    const blend = Math.max(0, Math.min(1, (position - stop - 0.28) / 0.44));
+    return Math.round((stop + blend) * 64 / (colours.length - 1));
+  });
+
+  for (let p = 0; p < strengths.length; p++) {
+    const pixel = p * 4;
+    image.data[pixel + 3] = 255;
+    if (strengths[p] === 0) continue;
+    const [red, green, blue] = ramp[swatchIndex[positions[p]]];
+    const light = brightness[strengths[p]];
+    image.data[pixel] = Math.round(red * light);
+    image.data[pixel + 1] = Math.round(green * light);
+    image.data[pixel + 2] = Math.round(blue * light);
   }
   context.putImageData(image, 0, 0);
 }
