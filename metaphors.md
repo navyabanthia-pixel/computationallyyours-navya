@@ -1,6 +1,6 @@
 # Metaphor log
 
-Five computational metaphors for Chhaya, an imagined embodiment of the inner experience of fitting into a group. No code.
+Six computational metaphors for Chhaya, an imagined embodiment of the inner experience of fitting into a group. No code.
 
 1. **Fitting into the current.** Many paths share a direction, while smaller paths bend, overlap or pull away within the flow. **Could fail:** the shared current could seem like a rule that everyone must follow, making belonging appear only restrictive.
 
@@ -12,7 +12,9 @@ Five computational metaphors for Chhaya, an imagined embodiment of the inner exp
 
 5. **A tide.** Paths move towards and away from a larger flow, changing how closely they travel with it. **Could fail:** the regular rhythm could make a varied social experience seem too predictable.
 
-**Kept: 1, fitting into the current.**
+6. **A turning bust.** The bust represents the composed face we show when we’re trying to belong. As it turns, its invisible outline guides moving particles, and different crossings come into view. This develops the original idea of fitting into a current by giving joy, fear, relief, and other feelings a shared space to move in. One risk is that the figure could read as a portrait and the movement within it could be overlooked.
+
+**Early choice · 1, fitting into the current.**
 
 Chhaya would choose it because a flow field can show a shared direction and different movements within it. Some paths may bend towards the larger flow; others may overlap, move apart, or find space beside it. The artwork can show the effort of belonging without deciding exactly what any path means.
 
@@ -22,9 +24,7 @@ Chhaya would choose it because a flow field can show a shared direction and diff
 
 ## Final artwork
 
-**Metaphor · A composed figure holding moving currents**
-
-The bust represents the face we present as we find our place among others. Its shared outline holds currents that move in different directions, gather for a moment, and pull apart again. As the figure turns, different crossings come into view. This carries the original idea of fitting into a current into the final artwork. Belonging can feel steady while joy, fear, relief, and other feelings continue moving within the same person.
+**Selected metaphor · 6, a turning bust.**
 
 **Final form**
 
