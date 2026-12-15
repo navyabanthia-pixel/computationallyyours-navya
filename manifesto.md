@@ -1,28 +1,23 @@
 # Manifesto
 
 You wear your quiet well.  
-I know what it weighs.
+I know its weight.
 
-You want a place among the others.  
-You learn when to speak, when to smile,  
-how much of yourself to show.  
-I keep what has nowhere else to go.
+You find a place among the others  
+and learn how much of yourself to show.  
+I give the rest somewhere to go.
 
-Sometimes joy is still moving  
-when fear arrives.  
-I hold them both  
-in the space of a single breath.
+Joy brushes past fear.  
+Both stay a while.  
+You turn towards the room  
+with the face they know.  
+I turn with you,  
+carrying what they cannot see.
 
-You turn toward the room.  
-I turn within you.  
-Your face settles into stillness.  
-I feel the rest of you move.
-
-Some of what shapes you  
-will never come into view.  
-I have felt it moving through you.
+Your face grows still.  
+Inside, I feel the rest of you move.
 
 Computationally yours,  
 Chhaya
 
-Chhaya is the imagined voice of the subconscious. She gives shape to the thoughts and feelings that move beneath the calm we show when we’re trying to belong. In the artwork, moving particles reveal her presence inside a turning figure.
+Chhaya is the imagined voice of the subconscious. She gives shape to what moves beneath a composed face. Her turning figure holds several feelings at once.
