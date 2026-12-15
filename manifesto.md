@@ -15,8 +15,8 @@ in the space of a single breath.
 
 You turn toward the room.  
 I turn within you.  
-The face they know comes round again.  
-Here, everything is still in motion.
+Your face settles into stillness.  
+I feel the rest of you move.
 
 Some of what shapes you  
 will never come into view.  
