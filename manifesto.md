@@ -1,25 +1,28 @@
 # Manifesto
 
-I was here before  
-you learned to be  
-the person others hoped to see.
-
-You wanted a place among them.  
-You learned how small to fold yourself  
-to fit the space they made.  
-I kept what wouldn’t fold.
-
 You wear your quiet well.  
-I know what it weighs.  
-As your face turns toward the room,  
-I turn within it,  
-holding everything that moves at once  
-while you seem still.
+I know what it weighs.
+
+You want a place among the others.  
+You learn when to speak, when to smile,  
+how much of yourself to show.  
+I keep what has nowhere else to go.
+
+Sometimes joy is still moving  
+when fear arrives.  
+I hold them both  
+in the space of a single breath.
+
+You turn toward the room.  
+I turn within you.  
+The face they know comes round again.  
+Here, everything is still in motion.
 
 Some of what shapes you  
 will never come into view.  
-I have been here all along,  
-feeling it move through you.
+I have felt it moving through you.
 
 Computationally yours,  
 Chhaya
+
+Chhaya is the imagined voice of the subconscious. She gives shape to the thoughts and feelings that move beneath the calm we show when we’re trying to belong. In the artwork, moving particles reveal her presence inside a turning figure.
