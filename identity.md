@@ -62,4 +62,8 @@ Like a shadow, the subconscious is not something we can physically hold or see o
 
 ## G · Computational direction
 
-The chosen metaphor is **fitting into the current**. A flow field could guide many paths in a shared direction, while smaller movements bend, overlap or pull away within it. The relationship between the larger flow and individual paths remains to be explored in `metaphors.md`.
+The chosen metaphor is **a turning bust**. An invisible three-dimensional bust guides the movement of particles seeded by a Peter de Jong attractor. As the figure turns, the particles drift around the head, neck, and shoulders. Each seed blends three emotion colours, and new crossings come into view as the figure rotates.
+
+The bust gives the particles a shared shape, like the composed face we show when finding our place among others. The movement within it gives form to feelings that gather, overlap, or pull in different directions at the same time.
+
+See [the metaphor log](metaphors.md) and [the Press preview](https://navyabanthia-pixel.github.io/computationallyyours-navya/version-5/final-press-preview.html).
