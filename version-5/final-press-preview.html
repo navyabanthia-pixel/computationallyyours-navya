@@ -47,6 +47,7 @@
     #export-still { color: #181410; background: var(--accent); border-color: var(--accent); }
     .hint, #export-status { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 0; }
     #export-status:empty { display: none; }
+    .video-download { color: var(--accent); text-underline-offset: 3px; font-size: 14px; }
     .swatches { display: flex; flex-wrap: wrap; gap: 7px 15px; margin: 0; padding: 0; list-style: none; }
     .swatches li { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
     .swatches span { width: 10px; height: 10px; flex: none; border-radius: 50%; }
@@ -120,6 +121,8 @@
             <option value="20.5">20½ × 20½ in</option>
           </select>
           <button id="export-still" type="button">Export still · 300 PPI</button>
+          <button id="export-video" type="button">Export video</button>
+          <a id="video-download" class="video-download" hidden>Download video</a>
           <p id="export-status" role="status"></p>
         </div>
       </aside>
@@ -397,6 +400,7 @@ const legend = document.getElementById('colours');
 const play = document.getElementById('play');
 const params = new URLSearchParams(location.search);
 const maxSeed = 999999;
+const rotationSpeed = 0.26;
 function normalize(value) {
   return Math.max(1, Math.min(maxSeed, Math.trunc(Number(value)) || 1));
 }
@@ -409,6 +413,7 @@ let frame;
 let lastTime;
 let drag;
 let currentView = 'press';
+let recordingVideo = false;
 
 function paint() {
   drawBust(context, canvas.width, groups, yaw, time);
@@ -431,11 +436,11 @@ function loadSeed() {
 }
 
 function tick(now) {
-  if (!playing || currentView !== 'press') return;
+  if (!playing || currentView !== 'press' || recordingVideo) return;
   const delta = lastTime === undefined ? 0 : Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
   time += delta;
-  if (!drag) yaw += delta * 0.26;
+  if (!drag) yaw += delta * rotationSpeed;
   paint();
   frame = requestAnimationFrame(tick);
 }
@@ -444,7 +449,7 @@ function syncPlayback() {
   play.textContent = playing ? 'Pause' : 'Play';
   cancelAnimationFrame(frame);
   lastTime = undefined;
-  if (playing && currentView === 'press') frame = requestAnimationFrame(tick);
+  if (playing && currentView === 'press' && !recordingVideo) frame = requestAnimationFrame(tick);
 }
 
 play.addEventListener('click', () => {
@@ -534,6 +539,11 @@ async function withPrintResolution(png, ppi) {
 const printSize = document.getElementById('print-size');
 const exportStill = document.getElementById('export-still');
 const exportStatus = document.getElementById('export-status');
+const exportVideo = document.getElementById('export-video');
+const videoDownload = document.getElementById('video-download');
+const videoSupported = typeof MediaRecorder === 'function' && typeof canvas.captureStream === 'function';
+exportVideo.disabled = !videoSupported;
+if (!videoSupported) exportVideo.title = 'This browser does not support video export.';
 
 exportStill.addEventListener('click', async () => {
   const inches = Number(printSize.value);
@@ -541,6 +551,7 @@ exportStill.addEventListener('click', async () => {
   const frameSeed = seed.value;
   const output = document.createElement('canvas');
   exportStill.disabled = true;
+  exportVideo.disabled = true;
   exportStatus.textContent = 'Rendering still…';
 
   try {
@@ -563,6 +574,119 @@ exportStill.addEventListener('click', async () => {
   } finally {
     output.width = output.height = 0;
     exportStill.disabled = false;
+    exportVideo.disabled = !videoSupported;
+  }
+});
+
+function makeVideoRecorder(stream) {
+  const videoBitsPerSecond = 10000000;
+  for (const mimeType of ['video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm']) {
+    if (!MediaRecorder.isTypeSupported?.(mimeType)) continue;
+    try {
+      return new MediaRecorder(stream, { mimeType, videoBitsPerSecond });
+    } catch {
+      // Try the next supported container if this encoder could not start.
+    }
+  }
+  return new MediaRecorder(stream, { videoBitsPerSecond });
+}
+
+async function recordTurn(seedGroups, startAngle, startTime) {
+  const size = 1080;
+  const framesPerSecond = 30;
+  const duration = fullTurn / rotationSpeed;
+  const finalFrame = Math.ceil(duration * framesPerSecond);
+  const output = document.createElement('canvas');
+  output.width = output.height = size;
+  const target = output.getContext('2d');
+  if (!target) throw new Error('Could not create a video canvas.');
+
+  let stream;
+  let recorder;
+  let request;
+  try {
+    drawBust(target, size, seedGroups, startAngle, startTime);
+    stream = output.captureStream(framesPerSecond);
+    recorder = makeVideoRecorder(stream);
+    const chunks = [];
+
+    return await new Promise((resolve, reject) => {
+      recorder.ondataavailable = event => {
+        if (event.data.size) chunks.push(event.data);
+      };
+      recorder.onerror = event => reject(event.error || new Error('Recording failed.'));
+      recorder.onstop = () => {
+        if (!chunks.length) {
+          reject(new Error('No video was recorded.'));
+          return;
+        }
+        resolve(new Blob(chunks, { type: recorder.mimeType || chunks[0].type || 'video/webm' }));
+      };
+
+      let startedAt;
+      let lastFrame = -1;
+      let lastSecond = -1;
+      function capture(now) {
+        try {
+          if (recorder.state !== 'recording') return;
+          if (lastFrame === finalFrame) {
+            recorder.stop();
+            return;
+          }
+          startedAt ??= now;
+          const frameNumber = Math.min(finalFrame, Math.floor((now - startedAt) * framesPerSecond / 1000));
+          if (frameNumber !== lastFrame) {
+            const elapsed = Math.min(duration, frameNumber / framesPerSecond);
+            drawBust(target, size, seedGroups, startAngle + elapsed * rotationSpeed, startTime + elapsed);
+            lastFrame = frameNumber;
+            const secondsLeft = Math.ceil(duration - elapsed);
+            if (secondsLeft !== lastSecond) {
+              lastSecond = secondsLeft;
+              exportStatus.textContent = 'Recording one turn · ' + secondsLeft + ' s left';
+            }
+          }
+          request = requestAnimationFrame(capture);
+        } catch (error) {
+          reject(error);
+        }
+      }
+
+      recorder.start();
+      request = requestAnimationFrame(capture);
+    });
+  } finally {
+    cancelAnimationFrame(request);
+    if (recorder?.state === 'recording') recorder.stop();
+    stream?.getTracks().forEach(track => track.stop());
+    output.width = output.height = 0;
+  }
+}
+
+let videoUrl;
+exportVideo.addEventListener('click', async () => {
+  if (!videoSupported || recordingVideo) return;
+  const frameSeed = seed.value;
+  recordingVideo = true;
+  exportVideo.disabled = exportStill.disabled = true;
+  exportStatus.textContent = 'Preparing video…';
+  syncPlayback();
+  try {
+    const recording = await recordTurn(groups, yaw, time);
+    if (videoUrl) URL.revokeObjectURL(videoUrl);
+    videoUrl = URL.createObjectURL(recording);
+    const extension = recording.type.startsWith('video/mp4') ? 'mp4' : 'webm';
+    videoDownload.href = videoUrl;
+    videoDownload.download = 'chhaya-3d-seed-' + frameSeed + '-one-turn.' + extension;
+    videoDownload.textContent = 'Download ' + extension.toUpperCase() + ' video';
+    videoDownload.hidden = false;
+    exportStatus.textContent = 'Video ready · 1080 × 1080';
+  } catch {
+    exportStatus.textContent = 'Video export failed in this browser.';
+  } finally {
+    recordingVideo = false;
+    exportVideo.disabled = exportStill.disabled = false;
+    if (currentView === 'press') paint();
+    syncPlayback();
   }
 });
 
