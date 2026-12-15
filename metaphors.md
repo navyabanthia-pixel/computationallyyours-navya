@@ -19,3 +19,15 @@ Chhaya would choose it because a flow field can show a shared direction and diff
 **What the agent missed:** Fitting in is not always uncomfortable. The shared current could also feel supportive or familiar. The work needs space for belonging and inner complexity without assuming that one cancels out the other.
 
 **What remains to be explored:** How viewers will distinguish the shared flow from the smaller movements, and how changes in spacing, direction or density can communicate their relationship.
+
+## Final artwork
+
+**Metaphor · A composed figure holding moving currents**
+
+The bust represents the face we present as we find our place among others. Its shared outline holds currents that move in different directions, gather for a moment, and pull apart again. As the figure turns, different crossings come into view. This carries the original idea of fitting into a current into the final artwork. Belonging can feel steady while joy, fear, relief, and other feelings continue moving within the same person.
+
+**Final form**
+
+Chhaya’s final artwork is a rotating three-dimensional bust revealed by particles from a seeded Peter de Jong attractor. An invisible bust-shaped boundary guides their positions around the head, neck, and shoulders. Each seed blends three emotion colours in a repeating cycle. The moving particles give shape to what Chhaya feels beneath a composed face.
+
+[View the final artwork in the Press preview](https://navyabanthia-pixel.github.io/computationallyyours-navya/version-5/final-press-preview.html)
