@@ -393,8 +393,49 @@ function drawBust(context, size, groups, yaw, time) {
   }
   context.globalCompositeOperation = 'source-over';
 }
+// Draw the same projected particles into one reusable buffer for motion.
+function makeMotionPainter(context, size) {
+  const image = context.createImageData(size, size);
+  const rgba = image.data;
+  const words = new Uint32Array(rgba.buffer);
+  rgba[3] = 255;
+  const black = words[0];
+  let red, green, blue, alpha;
+  const raster = {
+    fillRect() { words.fill(black); },
+    beginPath() {
+      [red, green, blue, alpha] = this.fillStyle.match(/[\d.]+/g).map(Number);
+    },
+    rect(x, y, width, height) {
+      const right = x + width;
+      const bottom = y + height;
+      const startX = Math.max(0, Math.floor(x));
+      const endX = Math.min(size, Math.ceil(right));
+      const startY = Math.max(0, Math.floor(y));
+      const endY = Math.min(size, Math.ceil(bottom));
+      for (let row = startY; row < endY; row++) {
+        const opacity = alpha * (Math.min(row + 1, bottom) - Math.max(row, y));
+        for (let col = startX; col < endX; col++) {
+          const coverage = opacity * (Math.min(col + 1, right) - Math.max(col, x));
+          const index = (row * size + col) * 4;
+          rgba[index] += red * coverage;
+          rgba[index + 1] += green * coverage;
+          rgba[index + 2] += blue * coverage;
+        }
+      }
+    },
+    fill() {},
+  };
+
+  return (groups, yaw, time) => {
+    drawBust(raster, size, groups, yaw, time);
+    context.putImageData(image, 0, 0);
+  };
+}
+
 const canvas = document.getElementById('bust');
-const context = canvas.getContext('2d');
+const context = canvas.getContext('2d', { alpha: false });
+const paintMotion = makeMotionPainter(context, canvas.width);
 const seed = document.getElementById('seed');
 const legend = document.getElementById('colours');
 const play = document.getElementById('play');
@@ -416,7 +457,7 @@ let currentView = 'press';
 let recordingVideo = false;
 
 function paint() {
-  drawBust(context, canvas.width, groups, yaw, time);
+  paintMotion(groups, yaw, time);
 }
 
 function loadSeed() {
@@ -437,6 +478,10 @@ function loadSeed() {
 
 function tick(now) {
   if (!playing || currentView !== 'press' || recordingVideo) return;
+  if (lastTime !== undefined && now - lastTime < 31) {
+    frame = requestAnimationFrame(tick);
+    return;
+  }
   const delta = lastTime === undefined ? 0 : Math.min(0.05, (now - lastTime) / 1000);
   lastTime = now;
   time += delta;
@@ -598,14 +643,15 @@ async function recordTurn(seedGroups, startAngle, startTime) {
   const finalFrame = Math.ceil(duration * framesPerSecond);
   const output = document.createElement('canvas');
   output.width = output.height = size;
-  const target = output.getContext('2d');
+  const target = output.getContext('2d', { alpha: false });
   if (!target) throw new Error('Could not create a video canvas.');
+  const paintVideoFrame = makeMotionPainter(target, size);
 
   let stream;
   let recorder;
   let request;
   try {
-    drawBust(target, size, seedGroups, startAngle, startTime);
+    paintVideoFrame(seedGroups, startAngle, startTime);
     stream = output.captureStream(framesPerSecond);
     recorder = makeVideoRecorder(stream);
     const chunks = [];
@@ -637,7 +683,7 @@ async function recordTurn(seedGroups, startAngle, startTime) {
           const frameNumber = Math.min(finalFrame, Math.floor((now - startedAt) * framesPerSecond / 1000));
           if (frameNumber !== lastFrame) {
             const elapsed = Math.min(duration, frameNumber / framesPerSecond);
-            drawBust(target, size, seedGroups, startAngle + elapsed * rotationSpeed, startTime + elapsed);
+            paintVideoFrame(seedGroups, startAngle + elapsed * rotationSpeed, startTime + elapsed);
             lastFrame = frameNumber;
             const secondsLeft = Math.ceil(duration - elapsed);
             if (secondsLeft !== lastSecond) {
