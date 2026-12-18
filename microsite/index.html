@@ -148,7 +148,7 @@
         <figure class="hero-figure">
           <canvas id="portrait" width="760" height="760" role="img" aria-label="A turning bust made of coloured attractor particles on black"></canvas>
           <figcaption class="hero-caption">
-            <span id="portrait-caption">Seed 8</span>
+            <span id="portrait-caption">Seed 1</span>
             <span class="actions"><button class="small-button" id="motion" type="button">Pause</button><button class="small-button" id="next-study" type="button">Next seed</button></span>
           </figcaption>
         </figure>
@@ -542,9 +542,9 @@ const context = portrait.getContext('2d', {alpha: false});
 const paintPortrait = makeMotionPainter(context, portrait.width);
 const output = document.getElementById('portrait-caption');
 const motion = document.getElementById('motion');
-const seeds = [8, 1, 28, 34];
-let current = 0;
-let groups = makeParticles(seeds[current]);
+const maxSeed = 999999;
+let currentSeed = 1;
+let groups = makeParticles(currentSeed);
 let time = 0;
 let last = null;
 let request = 0;
@@ -569,13 +569,12 @@ function sync() {
   if (playing && visible) request = requestAnimationFrame(tick);
 }
 function describe() {
-  const seed = seeds[current];
-  output.textContent = 'Seed ' + seed + ' · ' + paletteForSeed(seed).map(([emotion]) => emotion).join(' / ');
+  output.textContent = 'Seed ' + currentSeed + ' · ' + paletteForSeed(currentSeed).map(([emotion]) => emotion).join(' / ');
 }
 motion.addEventListener('click', () => { playing = !playing; sync(); });
 document.getElementById('next-study').addEventListener('click', () => {
-  current = (current + 1) % seeds.length;
-  groups = makeParticles(seeds[current]);
+  currentSeed = currentSeed === maxSeed ? 1 : currentSeed + 1;
+  groups = makeParticles(currentSeed);
   describe();
   render();
 });
